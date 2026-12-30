@@ -21,16 +21,14 @@ const variants: Record<WaveVariant, { wrapper: string; front: [string, string, s
 };
 
 /**
- * Pemisah gelombang berlapis dengan gradasi hijau premium dan garis emas tipis.
+ * Pemisah "satin": satu lengkung mengalir dengan kabut hijau lembut.
  * useId() menjaga ID gradasi tetap unik bila ada beberapa gelombang di satu halaman.
  */
 export function WaveDivider({ variant, className }: WaveDividerProps) {
   const uid = useId().replace(/:/g, '');
-  const deepId = `${uid}-deep`;
-  const leafId = `${uid}-leaf`;
+  const mistId = `${uid}-mist`;
   const frontId = `${uid}-front`;
   const { wrapper, front, flip } = variants[variant];
-  const leafEdge = 'M0,90 C190,26 390,26 600,66 C850,114 1080,136 1440,84';
 
   return (
     <div
@@ -44,18 +42,12 @@ export function WaveDivider({ variant, className }: WaveDividerProps) {
       <svg
         viewBox="0 0 1440 140"
         preserveAspectRatio="none"
-        className={cn('block h-[64px] w-full sm:h-[96px] lg:h-[132px]', flip && '-scale-x-100')}
+        className={cn('block h-[48px] w-full sm:h-[78px] lg:h-[110px]', flip && '-scale-x-100')}
       >
         <defs>
-          <linearGradient id={deepId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2E6B3F" />
-            <stop offset="55%" stopColor="#1B3B2B" />
-            <stop offset="100%" stopColor="#12281D" />
-          </linearGradient>
-          <linearGradient id={leafId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#5A9E45" />
-            <stop offset="45%" stopColor="#2E7D32" />
-            <stop offset="100%" stopColor="#1B4D30" />
+          <linearGradient id={mistId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#5C8F6B" stopOpacity="0" />
+            <stop offset="100%" stopColor="#5C8F6B" stopOpacity="0.38" />
           </linearGradient>
           <linearGradient id={frontId} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor={front[0]} />
@@ -64,13 +56,11 @@ export function WaveDivider({ variant, className }: WaveDividerProps) {
           </linearGradient>
         </defs>
         <path
-          d="M0,70 C180,8 380,4 590,44 C830,92 1010,126 1220,110 C1330,100 1390,80 1440,62 L1440,140 L0,140 Z"
-          fill={`url(#${deepId})`}
+          d="M0,20 C360,0 620,104 1000,92 C1230,84 1360,50 1440,30 L1440,140 L0,140 Z"
+          fill={`url(#${mistId})`}
         />
-        <path d={`${leafEdge} L1440,140 L0,140 Z`} fill={`url(#${leafId})`} />
-        <path d={leafEdge} fill="none" stroke="#C59B27" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         <path
-          d="M0,126 C240,68 470,66 690,94 C950,128 1190,132 1440,104 L1440,140 L0,140 Z"
+          d="M0,52 C380,30 640,128 1010,116 C1240,108 1360,82 1440,62 L1440,140 L0,140 Z"
           fill={`url(#${frontId})`}
         />
       </svg>
