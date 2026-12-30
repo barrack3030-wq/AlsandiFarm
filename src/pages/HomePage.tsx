@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -89,11 +90,7 @@ const standards = [
 ];
 
 export function HomePage() {
-  usePageSeo({
-    title: 'AL SANDI FARM — Telur, Ayam Kampung, DOC KUB & Pakan Ternak Toili',
-    description:
-      'AL SANDI FARM menghadirkan profil peternakan dan toko online Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak di Toili, Kabupaten Banggai.',
-  });
+  usePageSeo(pageSeo.home);
 
   const { openWhatsApp } = useWhatsApp();
   const [activeSlide, setActiveSlide] = useState(0);

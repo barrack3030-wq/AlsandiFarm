@@ -1,3 +1,4 @@
+import { productSeo } from '../config/seo';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -37,14 +38,15 @@ export function ProductDetailPage() {
   const existingCartQty =
     (product && items.find((entry) => entry.product.slug === product.slug)?.quantity) ?? 0;
 
-  usePageSeo({
-    title: product
-      ? `${product.name} — AL SANDI FARM`
-      : 'Produk Tidak Ditemukan — AL SANDI FARM',
-    description:
-      product?.shortDescription ??
-      'Informasi produk yang Anda cari tidak ditemukan di katalog AL SANDI FARM.',
-  });
+  usePageSeo(
+    product
+      ? productSeo(product)
+      : {
+          title: 'Produk Tidak Ditemukan — AL SANDI FARM',
+          description: 'Informasi produk yang Anda cari tidak ditemukan di katalog AL SANDI FARM.',
+          noindex: true,
+        }
+  );
 
   if (!product) {
     return (

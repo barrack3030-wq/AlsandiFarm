@@ -6,6 +6,7 @@ export function NotFoundPage() {
   usePageSeo({
     title: 'Halaman Tidak Ditemukan — AL SANDI FARM',
     description: 'Halaman yang Anda tuju tidak ditemukan pada website AL SANDI FARM.',
+    noindex: true,
   });
 
   return (

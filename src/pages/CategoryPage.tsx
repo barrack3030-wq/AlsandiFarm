@@ -1,3 +1,4 @@
+import { categorySeo } from '../config/seo';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -14,14 +15,15 @@ export function CategoryPage() {
   const category = getCategoryBySlug(slug);
   const categoryProducts = category ? getProductsByCategory(category.slug) : [];
 
-  usePageSeo({
-    title: category
-      ? `${category.name} — AL SANDI FARM Toili`
-      : 'Kategori Tidak Ditemukan — AL SANDI FARM',
-    description:
-      category?.description ??
-      'Kategori produk peternakan yang Anda cari tidak ditemukan di katalog AL SANDI FARM.',
-  });
+  usePageSeo(
+    category
+      ? categorySeo(category)
+      : {
+          title: 'Kategori Tidak Ditemukan — AL SANDI FARM',
+          description: 'Kategori produk peternakan yang Anda cari tidak ditemukan di katalog AL SANDI FARM.',
+          noindex: true,
+        }
+  );
 
   if (!category) {
     return (

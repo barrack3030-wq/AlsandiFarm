@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
@@ -7,11 +8,7 @@ import { siteConfig } from '../config/site';
 import { usePageSeo } from '../lib/utils';
 
 export function ContactPage() {
-  usePageSeo({
-    title: 'Kontak — AL SANDI FARM Toili, Banggai',
-    description:
-      'Hubungi AL SANDI FARM di Toili, Kabupaten Banggai untuk informasi Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak.',
-  });
+  usePageSeo(pageSeo.contact);
 
   return (
     <>

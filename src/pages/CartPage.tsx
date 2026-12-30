@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -8,11 +9,7 @@ import { WaveDivider } from '../components/WaveDivider';
 import { usePageSeo } from '../lib/utils';
 
 export function CartPage() {
-  usePageSeo({
-    title: 'Keranjang Belanja — AL SANDI FARM',
-    description:
-      'Tinjau daftar belanja Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC/Bibit Ayam KUB, dan Pakan Ternak Anda.',
-  });
+  usePageSeo(pageSeo.cart);
 
   const {
     items,

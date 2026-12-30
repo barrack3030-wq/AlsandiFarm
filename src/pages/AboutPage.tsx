@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -80,11 +81,7 @@ const missions = [
 ];
 
 export function AboutPage() {
-  usePageSeo({
-    title: 'Tentang Kami — AL SANDI FARM Toili',
-    description:
-      'Kenali profil, lingkungan peternakan, fokus usaha, visi, dan misi AL SANDI FARM di Toili, Kabupaten Banggai.',
-  });
+  usePageSeo(pageSeo.about);
 
   return (
     <>

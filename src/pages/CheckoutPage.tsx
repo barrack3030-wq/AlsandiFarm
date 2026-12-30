@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Info, MessageCircle, ShoppingBag } from 'lucide-react';
@@ -19,11 +20,7 @@ interface CheckoutFormValues {
 type CheckoutErrors = Partial<Record<keyof CheckoutFormValues, string>>;
 
 export function CheckoutPage() {
-  usePageSeo({
-    title: 'Checkout WhatsApp — AL SANDI FARM',
-    description:
-      'Lengkapi data pengiriman dan lanjutkan konfirmasi pesanan produk AL SANDI FARM melalui WhatsApp.',
-  });
+  usePageSeo(pageSeo.checkout);
 
   const {
     items,

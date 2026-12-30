@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { useMemo, useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { GalleryGrid } from '../components/GalleryGrid';
@@ -10,11 +11,7 @@ import {
 import { cn, usePageSeo } from '../lib/utils';
 
 export function GalleryPage() {
-  usePageSeo({
-    title: 'Galeri Peternakan — AL SANDI FARM Toili',
-    description:
-      'Lihat dokumentasi ayam kampung, bibit KUB, telur, dan aktivitas peternakan AL SANDI FARM di Toili.',
-  });
+  usePageSeo(pageSeo.gallery);
 
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('Semua');
 

@@ -1,3 +1,4 @@
+import { articleSeo } from '../config/seo';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
@@ -11,13 +12,15 @@ export function ArticleDetailPage() {
   const article = getArticleBySlug(slug);
   const related = article ? getRelatedArticles(article, 2) : [];
 
-  usePageSeo({
-    title: article
-      ? `${article.title} — AL SANDI FARM`
-      : 'Artikel Tidak Ditemukan — AL SANDI FARM',
-    description:
-      article?.excerpt ?? 'Artikel yang Anda cari tidak ditemukan di AL SANDI FARM.',
-  });
+  usePageSeo(
+    article
+      ? articleSeo(article)
+      : {
+          title: 'Artikel Tidak Ditemukan — AL SANDI FARM',
+          description: 'Artikel yang Anda cari tidak ditemukan di AL SANDI FARM.',
+          noindex: true,
+        }
+  );
 
   if (!article) {
     return (

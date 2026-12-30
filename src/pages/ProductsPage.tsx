@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpDown, Search, ShoppingBag, X } from 'lucide-react';
@@ -13,11 +14,7 @@ import { cn, usePageSeo } from '../lib/utils';
 type SortOption = 'name-asc' | 'name-desc';
 
 export function ProductsPage() {
-  usePageSeo({
-    title: 'Toko Online & Katalog Produk — AL SANDI FARM Toili',
-    description:
-      'Belanja Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak dari AL SANDI FARM.',
-  });
+  usePageSeo(pageSeo.products);
 
   const { totalQuantity, openCart } = useCart();
   const [query, setQuery] = useState('');

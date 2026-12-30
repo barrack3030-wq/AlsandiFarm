@@ -1,3 +1,4 @@
+import { pageSeo } from '../config/seo';
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
@@ -7,11 +8,7 @@ import { articles, getArticleCategories } from '../data/articles';
 import { cn, usePageSeo } from '../lib/utils';
 
 export function ArticlesPage() {
-  usePageSeo({
-    title: 'Artikel & Wawasan Peternakan — AL SANDI FARM',
-    description:
-      'Kumpulan artikel edukasi umum seputar pemilihan bibit ayam, perawatan ayam kampung, dan manajemen pakan ternak unggas.',
-  });
+  usePageSeo(pageSeo.articles);
 
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
