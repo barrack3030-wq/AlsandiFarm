@@ -21,8 +21,8 @@ export const siteConfig = {
    * 1. Letakkan file asli di: public/images/logo/al-sandi-farm-logo.png
    * 2. Ubah nilai logoUrl di bawah menjadi: '/images/logo/al-sandi-farm-logo.png'
    */
-  logoUrl: asset + 'al_sandi_farm_logo_1798597247160.jpg',
-  logoAlt: 'Logo resmi AL SANDI FARM — Fresh Poultry Meat & Egg',
+  logoUrl: asset + 'logo_mark.png',
+  logoAlt: 'Logo resmi AL SANDI FARM — Fresh Poultry & Egg',
 
   /**
    * LOKASI USAHA

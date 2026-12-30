@@ -64,7 +64,7 @@ export function Header() {
             <img
               src={siteConfig.logoUrl}
               alt={siteConfig.logoAlt}
-              className="h-full w-full scale-[1.06] rounded-full object-cover"
+              className="h-full w-full object-contain"
               referrerPolicy="no-referrer"
             />
           </span>
