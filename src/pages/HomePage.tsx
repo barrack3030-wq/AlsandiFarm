@@ -78,7 +78,7 @@ const standards = [
     number: '03',
     title: 'Pemesanan Praktis & Jelas',
     description:
-      'Pemilihan kuantitas nomor, estimasi subtotal, dan konfirmasi ketersediaan berlangsung rapi melalui WhatsApp.',
+      'Pemilihan jumlah pesanan dan konfirmasi ketersediaan berlangsung rapi melalui WhatsApp.',
   },
   {
     number: '04',
@@ -369,12 +369,6 @@ export function HomePage() {
               </motion.div>
             ))}
           </div>
-
-          <p className="mt-12 border-t border-[#1B3B2B]/10 pt-5 text-xs leading-relaxed text-[#5B635E]">
-            Catatan: Harga bertanda &ldquo;Harga contoh&rdquo; adalah data demonstrasi untuk
-            menguji fitur kuantitas nomor dan keranjang. Harga resmi serta ketersediaan dikonfirmasi
-            melalui WhatsApp.
-          </p>
         </div>
       </section>
 

@@ -47,12 +47,12 @@ export const siteConfig = {
    * tanpa tanda "+" maupun spasi. Contoh: "6281234567890"
    */
   contact: {
-    whatsappNumber: 'REPLACE_WITH_OFFICIAL_NUMBER',
-    phoneDisplay: 'Belum dikonfigurasi (isi di src/config/site.ts)',
-    whatsappDisplay: 'Belum dikonfigurasi (isi di src/config/site.ts)',
-    email: 'REPLACE_WITH_OFFICIAL_EMAIL',
-    emailDisplay: 'Belum dikonfigurasi (isi di src/config/site.ts)',
-    operatingHours: 'Dapat disesuaikan di src/config/site.ts',
+    whatsappNumber: '6285256293180',
+    phoneDisplay: '+62 852-5629-3180',
+    whatsappDisplay: '+62 852-5629-3180',
+    email: '',
+    emailDisplay: '',
+    operatingHours: '',
   },
 
   /**

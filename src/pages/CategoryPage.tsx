@@ -93,7 +93,7 @@ export function CategoryPage() {
               Daftar Produk — {category.name}
             </h2>
             <p className="text-sm text-[#5B635E] tabular-nums">
-              {categoryProducts.length} produk contoh
+              {categoryProducts.length} produk
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export function CategoryPage() {
           ) : (
             <div className="mt-10 border border-[#1B3B2B]/15 bg-[#F3EFE7] p-10 text-center">
               <p className="text-base font-semibold text-[#1B3B2B]">
-                Belum ada item contoh pada kategori ini.
+                Belum ada produk pada kategori ini.
               </p>
               <p className="mt-2 text-sm text-[#5B635E]">
                 Silakan hubungi kami via WhatsApp untuk menanyakan ketersediaan langsung.

@@ -72,6 +72,7 @@ export function ContactPage() {
                   </div>
                 </li>
 
+                {siteConfig.contact.emailDisplay && (
                 <li className="flex items-start gap-3.5">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#1B3B2B]" />
                   <div>
@@ -79,7 +80,9 @@ export function ContactPage() {
                     <p className="mt-0.5 text-[#5B635E]">{siteConfig.contact.emailDisplay}</p>
                   </div>
                 </li>
+                )}
 
+                {siteConfig.contact.operatingHours && (
                 <li className="flex items-start gap-3.5">
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#1B3B2B]" />
                   <div>
@@ -89,6 +92,7 @@ export function ContactPage() {
                     </p>
                   </div>
                 </li>
+                )}
               </ul>
 
               <div className="mt-7 border-t border-[#1B3B2B]/12 pt-6">

@@ -10,8 +10,7 @@ import { categories } from '../data/categories';
 import { products } from '../data/products';
 import { cn, usePageSeo } from '../lib/utils';
 
-type SortOption = 'name-asc' | 'name-desc' | 'price-asc' | 'price-desc';
-type PurchaseFilter = 'all' | 'direct_cart' | 'inquiry_only';
+type SortOption = 'name-asc' | 'name-desc';
 
 export function ProductsPage() {
   usePageSeo({
@@ -23,7 +22,6 @@ export function ProductsPage() {
   const { totalQuantity, openCart } = useCart();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [purchaseFilter, setPurchaseFilter] = useState<PurchaseFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('name-asc');
 
   const filteredProducts = useMemo(() => {
@@ -32,32 +30,23 @@ export function ProductsPage() {
     const matched = products.filter((item) => {
       const matchesCategory =
         selectedCategory === 'all' || item.categorySlug === selectedCategory;
-      const matchesMode =
-        purchaseFilter === 'all' || item.purchaseMode === purchaseFilter;
       const matchesQuery =
         !normalized ||
         item.name.toLowerCase().includes(normalized) ||
         item.shortDescription.toLowerCase().includes(normalized) ||
         item.description.toLowerCase().includes(normalized);
-      return matchesCategory && matchesMode && matchesQuery;
+      return matchesCategory && matchesQuery;
     });
 
     return [...matched].sort((a, b) => {
       if (sortBy === 'name-asc') return a.name.localeCompare(b.name, 'id');
-      if (sortBy === 'name-desc') return b.name.localeCompare(a.name, 'id');
-      const priceA = a.price ?? Number.MAX_SAFE_INTEGER;
-      const priceB = b.price ?? Number.MAX_SAFE_INTEGER;
-      if (sortBy === 'price-asc') return priceA - priceB;
-      const descA = a.price ?? -1;
-      const descB = b.price ?? -1;
-      return descB - descA;
+      return b.name.localeCompare(a.name, 'id');
     });
-  }, [query, selectedCategory, purchaseFilter, sortBy]);
+  }, [query, selectedCategory, sortBy]);
 
   const resetFilters = () => {
     setQuery('');
     setSelectedCategory('all');
-    setPurchaseFilter('all');
     setSortBy('name-asc');
   };
 
@@ -75,7 +64,7 @@ export function ProductsPage() {
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#EAE5DA]/80 sm:text-base">
               Pilih produk untuk ditambahkan langsung ke keranjang, atau masukkan item yang
-              memerlukan konfirmasi harga ke daftar pesanan WhatsApp Anda.
+              memerlukan konfirmasi ketersediaan ke daftar pesanan WhatsApp Anda.
             </p>
           </div>
 
@@ -121,34 +110,6 @@ export function ProductsPage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
-              {/* Filter jenis pembelian */}
-              <div
-                className="inline-flex rounded-full border border-[#1B3B2B]/12 bg-[#F3EFE7] p-1"
-                role="group"
-                aria-label="Filter ketersediaan pembelian"
-              >
-                {(
-                  [
-                    { key: 'all', label: 'Semua' },
-                    { key: 'direct_cart', label: 'Pesan Langsung' },
-                    { key: 'inquiry_only', label: 'Konfirmasi Harga' },
-                  ] as const
-                ).map((tab) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setPurchaseFilter(tab.key)}
-                    className={cn(
-                      'min-h-[34px] rounded-full px-3.5 py-1 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer',
-                      purchaseFilter === tab.key
-                        ? 'bg-[#1B3B2B] text-[#FAF8F5]'
-                        : 'text-[#1B3B2B] hover:bg-[#EAE5DA]'
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
 
               <label className="inline-flex items-center gap-2 text-sm text-[#1B3B2B]">
                 <ArrowUpDown className="h-4 w-4 shrink-0 text-[#5B635E]" />
@@ -160,8 +121,6 @@ export function ProductsPage() {
                 >
                   <option value="name-asc">Nama A–Z</option>
                   <option value="name-desc">Nama Z–A</option>
-                  <option value="price-asc">Harga Terendah</option>
-                  <option value="price-desc">Harga Tertinggi</option>
                 </select>
               </label>
             </div>
@@ -241,17 +200,6 @@ export function ProductsPage() {
               </button>
             </div>
           )}
-
-          {/* Informasi transparansi katalog contoh */}
-          <div className="mt-14 rounded-2xl border border-[#1B3B2B]/10 bg-[#F3EFE7]/65 p-5 text-xs leading-relaxed text-[#5B635E] sm:text-sm">
-            <strong className="text-[#1B3B2B]">Transparansi Harga &amp; Stok:</strong> Semua item dan harga bertanda{' '}
-            <em>Harga contoh</em> pada katalog ini merupakan data demonstrasi sementara yang
-            disimpan di{' '}
-            <code className="rounded bg-[#FAF8F5] px-1.5 py-0.5 text-xs text-[#1B3B2B]">
-              src/data/products.ts
-            </code>
-            . Silakan perbarui sesuai stok dan harga resmi Anda sebelum dipublikasikan.
-          </div>
         </div>
       </section>
     </>

@@ -4,7 +4,6 @@ import { ArrowUpRight, Check, MessageCircle, Minus, Plus, ShoppingBag } from 'lu
 import { buildProductInquiryMessage } from '../config/site';
 import { getCategoryBySlug } from '../data/categories';
 import { stockStatusLabels, type Product } from '../data/products';
-import { formatRupiah } from '../lib/utils';
 import { useCart } from './CartContext';
 import { MediaFrame } from './MediaFrame';
 import { useWhatsApp } from './WhatsAppContext';
@@ -92,30 +91,6 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#5B635E]">
           {product.shortDescription}
         </p>
-
-        {/* Price */}
-        <div className="mt-4 border-t border-[#1B3B2B]/10 pt-4">
-          {product.price !== null ? (
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="font-display text-[17px] font-semibold tabular-nums text-[#1B3B2B]">
-                {formatRupiah(product.price)}
-                <span className="ml-1 font-sans text-xs font-normal text-[#5B635E]">
-                  / {product.unitLabel}
-                </span>
-              </p>
-              {product.isDemoPrice && (
-                <span className="text-[11px] text-[#5B635E]">Harga contoh</span>
-              )}
-            </div>
-          ) : (
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="font-display text-[15px] font-semibold text-[#1B3B2B]">
-                Konfirmasi Harga
-              </p>
-              <span className="text-[11px] text-[#5B635E]">per {product.unitLabel}</span>
-            </div>
-          )}
-        </div>
 
         {/* Minimal quantity & actions */}
         <div className="mt-4 space-y-2.5">

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import { formatRupiah } from '../lib/utils';
 import { useCart } from './CartContext';
 import { MediaFrame } from './MediaFrame';
 import { FARM_EASE } from './MotionPrimitives';
@@ -11,10 +10,6 @@ export function CartDrawer() {
   const {
     items,
     totalQuantity,
-    pricedSubtotal,
-    hasUnpricedItems,
-    unpricedCount,
-    hasDemoPrices,
     isOpen,
     closeCart,
     updateQuantity,
@@ -110,7 +105,7 @@ export function CartDrawer() {
               ) : (
                 <ul className="divide-y divide-[#1B3B2B]/12">
                   <AnimatePresence initial={false}>
-                    {items.map(({ product, quantity, lineTotal }) => (
+                    {items.map(({ product, quantity }) => (
                       <motion.li
                         key={product.slug}
                         layout
@@ -153,14 +148,6 @@ export function CartDrawer() {
                             </button>
                           </div>
 
-                          <p className="mt-0.5 text-xs text-[#5B635E] tabular-nums">
-                            {product.price !== null
-                              ? `${formatRupiah(product.price)} / ${product.unitLabel}${
-                                  product.isDemoPrice ? ' · Contoh' : ''
-                                }`
-                              : 'Konfirmasi harga via WhatsApp'}
-                          </p>
-
                           <div className="mt-3 flex items-center justify-between gap-2">
                             <div className="inline-flex items-center border border-[#1B3B2B]/20 bg-[#F3EFE7]">
                               <button
@@ -194,10 +181,6 @@ export function CartDrawer() {
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
                             </div>
-
-                            <span className="text-sm font-bold tabular-nums text-[#1B3B2B]">
-                              {lineTotal !== null ? formatRupiah(lineTotal) : 'Konfirmasi'}
-                            </span>
                           </div>
                         </div>
                       </motion.li>
@@ -217,19 +200,6 @@ export function CartDrawer() {
                       {totalQuantity} item
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#1B3B2B]">Estimasi Subtotal</span>
-                    <span className="font-display text-lg font-semibold tabular-nums text-[#1B3B2B]">
-                      {pricedSubtotal > 0 ? formatRupiah(pricedSubtotal) : 'Konfirmasi'}
-                    </span>
-                  </div>
-                  {(hasUnpricedItems || hasDemoPrices) && (
-                    <p className="text-xs leading-relaxed text-[#5B635E]">
-                      {hasDemoPrices && 'Termasuk harga contoh sementara. '}
-                      {hasUnpricedItems &&
-                        `${unpricedCount} jenis produk memerlukan konfirmasi harga via WhatsApp.`}
-                    </p>
-                  )}
                 </div>
 
                 <div className="mt-5 flex flex-col gap-2.5">

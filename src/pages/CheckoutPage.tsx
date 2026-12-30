@@ -7,7 +7,7 @@ import { MediaFrame } from '../components/MediaFrame';
 import { useWhatsApp } from '../components/WhatsAppContext';
 import { WaveDivider } from '../components/WaveDivider';
 import { isWhatsAppConfigured } from '../config/site';
-import { formatRupiah, usePageSeo } from '../lib/utils';
+import { usePageSeo } from '../lib/utils';
 
 interface CheckoutFormValues {
   fullName: string;
@@ -28,10 +28,6 @@ export function CheckoutPage() {
   const {
     items,
     totalQuantity,
-    pricedSubtotal,
-    hasUnpricedItems,
-    unpricedCount,
-    hasDemoPrices,
   } = useCart();
   const { openWhatsApp } = useWhatsApp();
 
@@ -63,20 +59,9 @@ export function CheckoutPage() {
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
-    const orderLines = items.map(({ product, quantity, lineTotal }) => {
-      if (lineTotal !== null) {
-        const demoTag = product.isDemoPrice ? ' (harga contoh)' : '';
-        return `${product.name} x ${quantity} (${formatRupiah(lineTotal)}${demoTag})`;
-      }
-      return `${product.name} x ${quantity} (konfirmasi harga)`;
-    });
-
-    const subtotalText =
-      pricedSubtotal > 0
-        ? hasUnpricedItems
-          ? `${formatRupiah(pricedSubtotal)} + ${unpricedCount} item menunggu konfirmasi harga`
-          : formatRupiah(pricedSubtotal)
-        : 'Menunggu konfirmasi harga resmi';
+    const orderLines = items.map(
+      ({ product, quantity }) => `${product.name} x ${quantity} ${product.unitLabel}`
+    );
 
     const message = [
       'AL SANDI FARM ORDER',
@@ -92,9 +77,6 @@ export function CheckoutPage() {
       '',
       'ORDER DETAILS:',
       ...orderLines,
-      '',
-      'Subtotal:',
-      subtotalText,
       '',
       'Additional Notes:',
       values.notes.trim() || '-',
@@ -296,7 +278,7 @@ export function CheckoutPage() {
                   </h2>
 
                   <ul className="mt-5 divide-y divide-[#1B3B2B]/12">
-                    {items.map(({ product, quantity, lineTotal }) => (
+                    {items.map(({ product, quantity }) => (
                       <li key={product.slug} className="flex items-center gap-3.5 py-3.5 first:pt-0">
                         <div className="relative h-14 w-14 shrink-0 border border-[#1B3B2B]/12 bg-[#EAE5DA]">
                           <MediaFrame
@@ -318,17 +300,9 @@ export function CheckoutPage() {
                             {product.name}
                           </p>
                           <p className="text-xs text-[#5B635E] tabular-nums">
-                            {quantity} ×{' '}
-                            {product.price !== null
-                              ? `${formatRupiah(product.price)}${
-                                  product.isDemoPrice ? ' (contoh)' : ''
-                                }`
-                              : 'Konfirmasi harga'}
+                            {quantity} {product.unitLabel}
                           </p>
                         </div>
-                        <span className="shrink-0 text-sm font-bold tabular-nums text-[#1B3B2B]">
-                          {lineTotal !== null ? formatRupiah(lineTotal) : 'Konfirmasi'}
-                        </span>
                       </li>
                     ))}
                   </ul>
@@ -340,28 +314,7 @@ export function CheckoutPage() {
                         {totalQuantity} item
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between text-[#5B635E]">
-                      <dt>Subtotal Produk Berharga</dt>
-                      <dd className="font-semibold tabular-nums text-[#1B3B2B]">
-                        {pricedSubtotal > 0 ? formatRupiah(pricedSubtotal) : '-'}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between border-t border-[#1B3B2B]/12 pt-3">
-                      <dt className="font-bold text-[#1B3B2B]">Estimasi Total</dt>
-                      <dd className="font-display text-xl font-semibold tabular-nums text-[#1B3B2B]">
-                        {pricedSubtotal > 0 ? formatRupiah(pricedSubtotal) : 'Konfirmasi'}
-                      </dd>
-                    </div>
                   </dl>
-
-                  {(hasDemoPrices || hasUnpricedItems) && (
-                    <p className="mt-4 text-xs leading-relaxed text-[#5B635E]">
-                      {hasDemoPrices &&
-                        'Harga berlabel "contoh" adalah simulasi sementara dan bukan harga resmi. '}
-                      {hasUnpricedItems &&
-                        `${unpricedCount} produk menunggu konfirmasi harga serta ongkos kirim dari tim kami.`}
-                    </p>
-                  )}
                 </div>
               </div>
             </div>

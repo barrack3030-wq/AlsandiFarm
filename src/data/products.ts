@@ -16,22 +16,12 @@ export interface Product {
   shortDescription: string;
   description: string;
   featured: boolean;
-  /**
-   * Harga satuan dalam Rupiah. Gunakan null apabila harga memerlukan
-   * konfirmasi langsung melalui WhatsApp.
-   */
-  price: number | null;
-  /**
-   * True bila harga yang tercantum masih berupa data demonstrasi sementara.
-   * Ubah menjadi false setelah pemilik mengisi harga resmi usaha.
-   */
-  isDemoPrice: boolean;
-  /** Label satuan harga (contoh: 'rak', 'boks', 'ekor', 'kg', 'karung'). */
+  /** Label satuan pesanan (contoh: 'rak', 'boks', 'ekor', 'kg', 'karung'). */
   unitLabel: string;
   /** Status ketersediaan yang tampil pada katalog dan halaman detail produk. */
   stockStatus: StockStatus;
   /**
-   * 'direct_cart': dapat langsung ditambahkan ke keranjang dengan estimasi subtotal.
+   * 'direct_cart': dapat langsung ditambahkan ke keranjang .
    * 'inquiry_only': tetap bisa dimasukkan ke daftar pesanan atau ditanyakan via WhatsApp.
    */
   purchaseMode: PurchaseMode;
@@ -47,7 +37,7 @@ export interface Product {
 }
 
 export const stockStatusLabels: Record<StockStatus, string> = {
-  available: 'Tersedia (Contoh)',
+  available: 'Konfirmasi Ketersediaan',
   confirm: 'Konfirmasi Ketersediaan',
   out_of_stock: 'Stok Kosong',
 };
@@ -62,9 +52,6 @@ export const stockStatusLabels: Record<StockStatus, string> = {
  * 5. Daging Ayam Kampung
  * 6. Pakan Ternak
  *
- * Catatan: Harga bertanda `isDemoPrice: true` masih berupa contoh sementara
- * agar perhitungan keranjang dan kuantitas dapat diuji. Ganti dengan harga
- * resmi usaha Anda atau ubah menjadi `null` untuk konfirmasi harga via WhatsApp.
  */
 export const products: Product[] = [
   {
@@ -74,10 +61,8 @@ export const products: Product[] = [
     shortDescription:
       'Telur ayam kampung segar pilihan untuk kebutuhan rumah tangga maupun usaha kuliner.',
     description:
-      'Telur Ayam Kampung segar dari lingkungan peternakan yang terjaga. Silakan pilih jumlah pesanan Anda atau hubungi AL SANDI FARM via WhatsApp untuk konfirmasi stok dan harga resmi terbaru.',
+      'Telur Ayam Kampung segar dari lingkungan peternakan yang terjaga. Silakan pilih jumlah pesanan Anda atau hubungi AL SANDI FARM via WhatsApp untuk konfirmasi stok terbaru.',
     featured: true,
-    price: 72000,
-    isDemoPrice: true,
     unitLabel: 'rak',
     stockStatus: 'available',
     purchaseMode: 'direct_cart',
@@ -101,8 +86,6 @@ export const products: Product[] = [
     description:
       'DOC Ayam KUB diperuntukkan bagi peternak yang ingin memulai atau menambah populasi kandang ayam kampung unggul. Silakan tentukan kuantitas pesanan atau konfirmasi jadwal ketersediaan melalui WhatsApp.',
     featured: true,
-    price: null,
-    isDemoPrice: false,
     unitLabel: 'boks',
     stockStatus: 'confirm',
     purchaseMode: 'inquiry_only',
@@ -114,7 +97,7 @@ export const products: Product[] = [
     specifications: [
       { label: 'Kategori', value: 'DOC & Bibit Ayam KUB' },
       { label: 'Satuan Pemesanan', value: 'Per boks / ekor (konfirmasi via WhatsApp)' },
-      { label: 'Harga & Jadwal', value: 'Konfirmasi melalui WhatsApp' },
+      { label: 'Jadwal', value: 'Konfirmasi melalui WhatsApp' },
     ],
   },
   {
@@ -124,10 +107,8 @@ export const products: Product[] = [
     shortDescription:
       'Bibit Ayam KUB pilihan untuk mendukung usaha peternakan ayam kampung skala rumah tangga maupun usaha.',
     description:
-      'Bibit Ayam KUB disiapkan untuk membantu peternak mendapatkan awal pemeliharaan yang baik. Hubungi AL SANDI FARM untuk menanyakan usia bibit, harga resmi, dan jadwal ketersediaan terkini.',
+      'Bibit Ayam KUB disiapkan untuk membantu peternak mendapatkan awal pemeliharaan yang baik. Hubungi AL SANDI FARM untuk menanyakan usia bibit dan jadwal ketersediaan terkini.',
     featured: true,
-    price: null,
-    isDemoPrice: false,
     unitLabel: 'ekor',
     stockStatus: 'confirm',
     purchaseMode: 'inquiry_only',
@@ -139,7 +120,7 @@ export const products: Product[] = [
     specifications: [
       { label: 'Kategori', value: 'DOC & Bibit Ayam KUB' },
       { label: 'Satuan Pemesanan', value: 'Per ekor (konfirmasi via WhatsApp)' },
-      { label: 'Harga & Ketersediaan', value: 'Konfirmasi melalui WhatsApp' },
+      { label: 'Ketersediaan', value: 'Konfirmasi melalui WhatsApp' },
     ],
   },
   {
@@ -151,8 +132,6 @@ export const products: Product[] = [
     description:
       'Telur Ayam Horn segar untuk kebutuhan konsumsi sehari-hari, warung, maupun usaha kuliner. Pilih jumlah rak yang diinginkan untuk langsung dihitung estimasinya di keranjang atau konfirmasi via WhatsApp.',
     featured: true,
-    price: 58000,
-    isDemoPrice: true,
     unitLabel: 'rak',
     stockStatus: 'available',
     purchaseMode: 'direct_cart',
@@ -176,8 +155,6 @@ export const products: Product[] = [
     description:
       'Daging Ayam Kampung segar yang terjaga kualitasnya. Tentukan jumlah pesanan Anda pada fitur kuantitas atau hubungi tim AL SANDI FARM untuk menanyakan ukuran dan ketersediaan hari ini.',
     featured: true,
-    price: 75000,
-    isDemoPrice: true,
     unitLabel: 'ekor',
     stockStatus: 'available',
     purchaseMode: 'direct_cart',
@@ -188,7 +165,7 @@ export const products: Product[] = [
     illustrationKey: 'poultry',
     specifications: [
       { label: 'Kategori', value: 'Daging Ayam Kampung' },
-      { label: 'Satuan Penjualan', value: 'Per ekor (data contoh)' },
+      { label: 'Satuan Penjualan', value: 'Per ekor' },
       { label: 'Area Layanan', value: 'Toili, Kabupaten Banggai' },
     ],
   },
@@ -201,8 +178,6 @@ export const products: Product[] = [
     description:
       'Pakan Ternak pilihan untuk menunjang kebutuhan nutrisi unggas di berbagai tahap pemeliharaan. Pilih kuantitas karung yang diinginkan atau tanyakan jenis dan ketersediaan merek terbaru melalui WhatsApp.',
     featured: true,
-    price: 415000,
-    isDemoPrice: true,
     unitLabel: 'karung',
     stockStatus: 'available',
     purchaseMode: 'direct_cart',
@@ -213,7 +188,7 @@ export const products: Product[] = [
     illustrationKey: 'feed',
     specifications: [
       { label: 'Kategori', value: 'Pakan Ternak' },
-      { label: 'Satuan Penjualan', value: 'Per karung (data contoh)' },
+      { label: 'Satuan Penjualan', value: 'Per karung' },
       { label: 'Jenis & Merek', value: 'Konfirmasi melalui WhatsApp' },
     ],
   },

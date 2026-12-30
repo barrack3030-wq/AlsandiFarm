@@ -123,10 +123,12 @@ export function Footer() {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C59B27]/90" />
                 <span>{siteConfig.contact.phoneDisplay}</span>
               </li>
+              {siteConfig.contact.emailDisplay && (
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C59B27]/90" />
                 <span>{siteConfig.contact.emailDisplay}</span>
               </li>
+              )}
             </ul>
           </div>
         </div>

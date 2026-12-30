@@ -20,16 +20,11 @@ export interface StoredCartItem {
 export interface HydratedCartItem {
   product: Product;
   quantity: number;
-  lineTotal: number | null;
 }
 
 interface CartContextValue {
   items: HydratedCartItem[];
   totalQuantity: number;
-  pricedSubtotal: number;
-  hasUnpricedItems: boolean;
-  unpricedCount: number;
-  hasDemoPrices: boolean;
   isOpen: boolean;
   badgePulseKey: number;
   openCart: () => void;
@@ -159,31 +154,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const computed = useMemo(() => {
     const items: HydratedCartItem[] = [];
     let totalQuantity = 0;
-    let pricedSubtotal = 0;
-    let unpricedCount = 0;
-    let hasDemoPrices = false;
 
     for (const stored of storedItems) {
       const product = getProductBySlug(stored.slug);
       if (!product) continue;
-      const lineTotal = product.price !== null ? product.price * stored.quantity : null;
-      items.push({ product, quantity: stored.quantity, lineTotal });
+      items.push({ product, quantity: stored.quantity });
       totalQuantity += stored.quantity;
-      if (lineTotal !== null) {
-        pricedSubtotal += lineTotal;
-        if (product.isDemoPrice) hasDemoPrices = true;
-      } else {
-        unpricedCount += 1;
-      }
     }
 
     return {
       items,
       totalQuantity,
-      pricedSubtotal,
-      hasUnpricedItems: unpricedCount > 0,
-      unpricedCount,
-      hasDemoPrices,
     };
   }, [storedItems]);
 

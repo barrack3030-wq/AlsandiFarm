@@ -5,7 +5,7 @@ import { useCart } from '../components/CartContext';
 import { MediaFrame } from '../components/MediaFrame';
 import { Reveal } from '../components/MotionPrimitives';
 import { WaveDivider } from '../components/WaveDivider';
-import { formatRupiah, usePageSeo } from '../lib/utils';
+import { usePageSeo } from '../lib/utils';
 
 export function CartPage() {
   usePageSeo({
@@ -17,10 +17,6 @@ export function CartPage() {
   const {
     items,
     totalQuantity,
-    pricedSubtotal,
-    hasUnpricedItems,
-    unpricedCount,
-    hasDemoPrices,
     updateQuantity,
     removeItem,
     clearCart,
@@ -83,7 +79,7 @@ export function CartPage() {
                 </div>
 
                 <ul className="divide-y divide-[#1B3B2B]/12">
-                  {items.map(({ product, quantity, lineTotal }) => (
+                  {items.map(({ product, quantity }) => (
                     <li
                       key={product.slug}
                       className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center"
@@ -108,13 +104,6 @@ export function CartPage() {
                         >
                           {product.name}
                         </Link>
-                        <p className="mt-1 text-xs text-[#5B635E] tabular-nums">
-                          {product.price !== null
-                            ? `${formatRupiah(product.price)} / ${product.unitLabel}${
-                                product.isDemoPrice ? ' · Harga contoh' : ''
-                              }`
-                            : 'Harga memerlukan konfirmasi via WhatsApp'}
-                        </p>
                       </div>
 
                       <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -150,10 +139,6 @@ export function CartPage() {
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
-
-                        <p className="min-w-[6.5rem] text-right text-sm font-bold tabular-nums text-[#1B3B2B]">
-                          {lineTotal !== null ? formatRupiah(lineTotal) : 'Konfirmasi'}
-                        </p>
 
                         <button
                           type="button"
@@ -192,22 +177,7 @@ export function CartPage() {
                         {totalQuantity} item
                       </dd>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <dt className="font-bold text-[#1B3B2B]">Estimasi Subtotal</dt>
-                      <dd className="font-display text-xl font-semibold tabular-nums text-[#1B3B2B]">
-                        {pricedSubtotal > 0 ? formatRupiah(pricedSubtotal) : 'Konfirmasi'}
-                      </dd>
-                    </div>
                   </dl>
-
-                  {(hasDemoPrices || hasUnpricedItems) && (
-                    <p className="mt-4 text-xs leading-relaxed text-[#5B635E]">
-                      {hasDemoPrices &&
-                        'Sebagian harga merupakan data contoh sementara untuk simulasi keranjang. '}
-                      {hasUnpricedItems &&
-                        `${unpricedCount} produk akan dikonfirmasi harga resminya melalui WhatsApp.`}
-                    </p>
-                  )}
 
                   <Link
                     to="/checkout"

@@ -22,7 +22,7 @@ import {
   getRelatedProducts,
   stockStatusLabels,
 } from '../data/products';
-import { formatRupiah, usePageSeo } from '../lib/utils';
+import { usePageSeo } from '../lib/utils';
 
 export function ProductDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -135,36 +135,6 @@ export function ProductDetailPage() {
               {product.name}
             </h1>
 
-            {/* Price presentation */}
-            <div className="mt-5 border-y border-[#1B3B2B]/12 py-5">
-              {product.price !== null ? (
-                <div>
-                  <p className="font-display text-3xl font-semibold tabular-nums text-[#1B3B2B]">
-                    {formatRupiah(product.price)}
-                    <span className="ml-2 text-sm font-medium text-[#5B635E]">
-                      / {product.unitLabel}
-                    </span>
-                  </p>
-                  {product.isDemoPrice && (
-                    <p className="mt-1.5 text-xs text-[#5B635E]">
-                      Catatan: Harga contoh sementara untuk pengujian keranjang — konfirmasi
-                      harga resmi dilakukan saat checkout WhatsApp.
-                    </p>
-                  )}
-                </div>
-              ) : (
-                <div>
-                  <p className="font-display text-xl font-semibold text-[#1B3B2B]">
-                    Harga Memerlukan Konfirmasi
-                  </p>
-                  <p className="mt-1 text-xs text-[#5B635E]">
-                    Anda tetap dapat memasukkan item ini ke daftar pesanan atau langsung
-                    menanyakannya via WhatsApp.
-                  </p>
-                </div>
-              )}
-            </div>
-
             <p className="mt-5 text-base leading-relaxed text-[#222624]/85">
               {product.description}
             </p>
@@ -205,15 +175,6 @@ export function ProductDetailPage() {
                     <Plus className="h-4 w-4" />
                   </button>
                 </div>
-
-                {product.price !== null && (
-                  <p className="text-sm text-[#5B635E] tabular-nums">
-                    Subtotal:{' '}
-                    <strong className="text-[#1B3B2B]">
-                      {formatRupiah(product.price * quantity)}
-                    </strong>
-                  </p>
-                )}
               </div>
 
               {existingCartQty > 0 && (
