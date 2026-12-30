@@ -137,16 +137,16 @@ export function AboutPage() {
               {siteConfig.tagline}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#222624]/85">
-              AL SANDI FARM merupakan usaha peternakan yang berlokasi di Mansahang, Kecamatan Toili, Kabupaten Banggai, Sulawesi Tengah. Dipimpin oleh Joko Purnomo, S.Pd., AL SANDI FARM telah menjalankan usaha di bidang peternakan selama kurang lebih 10 tahun.
+              AL SANDI FARM adalah usaha peternakan yang terletak di Mansahang, Kecamatan Toili,
+              Kabupaten Banggai, Sulawesi Tengah, dipimpin oleh Joko Purnomo, S.Pd. Dengan
+              pengalaman 10 tahun, farm ini memiliki lahan 5.000 m² dan menyediakan berbagai
+              kebutuhan unggas, termasuk telur dan daging ayam, DOC, serta pakan ternak.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
-              Berdiri di atas lahan seluas 5.000 m², AL SANDI FARM terus mengembangkan kegiatan usaha peternakan serta penyediaan berbagai kebutuhan unggas, mulai dari telur ayam kampung, telur ayam horn, daging ayam kampung, DOC dan bibit ayam KUB, hingga pakan ternak.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
-              Bagi kami, peternakan bukan sekadar kegiatan usaha, tetapi juga bagian dari upaya membangun kemandirian ekonomi masyarakat. Karena itu, AL SANDI FARM secara rutin memberikan pendampingan dan berbagi pengetahuan kepada para petani dan peternak di lingkungan sekitar, agar mereka dapat mengembangkan usaha secara lebih baik dan berkelanjutan.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
-              Dengan pengalaman, semangat untuk terus berkembang, serta komitmen untuk tumbuh bersama masyarakat, AL SANDI FARM berupaya menjadi mitra terpercaya dalam mendukung kemajuan sektor pertanian dan peternakan di Kabupaten Banggai dan sekitarnya.
+              AL SANDI FARM berkomitmen untuk membangun kemandirian ekonomi masyarakat dengan
+              memberikan pendampingan dan pengetahuan kepada petani dan peternak setempat,
+              berupaya menjadi mitra terpercaya dalam kemajuan pertanian dan peternakan di
+              daerah tersebut.
             </p>
           </Reveal>
         </div>
