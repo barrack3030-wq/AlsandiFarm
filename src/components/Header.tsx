@@ -21,6 +21,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollingDown, setScrollingDown] = useState(false);
+  const [menuHovered, setMenuHovered] = useState(false);
   const location = useLocation();
   const { totalQuantity, openCart, badgePulseKey } = useCart();
   const { openWhatsApp } = useWhatsApp();
@@ -77,47 +78,54 @@ export function Header() {
         </Link>
 
         {/* Minimal Desktop Navigation */}
-        <nav aria-label="Navigasi utama" className={cn(
-            'bg-forest-header hidden h-full items-center gap-5 rounded-b-3xl px-7 shadow-md shadow-[#12281D]/20 transition-all duration-300 lg:flex xl:gap-8 xl:px-10',
-            scrollingDown && 'invisible -translate-y-full opacity-0'
-          )}>
-          {navLinks.map((item) => {
-            const isProductAlias =
-              item.to === '/produk' &&
-              (location.pathname.startsWith('/kategori/') ||
-                location.pathname === '/keranjang' ||
-                location.pathname === '/checkout');
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  cn(
-                    'relative py-1 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200',
-                    isActive || isProductAlias
-                      ? 'text-[#FAF8F5]'
-                      : 'text-[#EAE5DA]/75 hover:text-[#FAF8F5]'
-                  )
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <span>{item.label}</span>
-                    {(isActive || isProductAlias) && (
-                      <motion.span
-                        layoutId="header-active-underline"
-                        transition={{ duration: 0.28, ease: FARM_EASE }}
-                        aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-1 h-[1.5px] bg-[#C59B27]"
-                      />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
+        {/* Area hover tetap ada walau menu tersembunyi */}
+        <div
+          className="hidden h-full lg:block"
+          onMouseEnter={() => setMenuHovered(true)}
+          onMouseLeave={() => setMenuHovered(false)}
+        >
+          <nav aria-label="Navigasi utama" className={cn(
+              'bg-forest-header flex h-full items-center gap-5 rounded-b-3xl px-7 shadow-md shadow-[#12281D]/20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] xl:gap-8 xl:px-10',
+              scrollingDown && !menuHovered && 'invisible -translate-y-full opacity-0'
+            )}>
+            {navLinks.map((item) => {
+              const isProductAlias =
+                item.to === '/produk' &&
+                (location.pathname.startsWith('/kategori/') ||
+                  location.pathname === '/keranjang' ||
+                  location.pathname === '/checkout');
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    cn(
+                      'relative py-1 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200',
+                      isActive || isProductAlias
+                        ? 'text-[#FAF8F5]'
+                        : 'text-[#EAE5DA]/75 hover:text-[#FAF8F5]'
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {(isActive || isProductAlias) && (
+                        <motion.span
+                          layoutId="header-active-underline"
+                          transition={{ duration: 0.28, ease: FARM_EASE }}
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-1 h-[1.5px] bg-[#C59B27]"
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
 
         {/* Minimal Actions: Cart + WhatsApp CTA */}
         <div className="flex shrink-0 items-center gap-2.5 justify-self-end sm:gap-3">
