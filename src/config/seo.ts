@@ -6,19 +6,19 @@ import type { Product } from '../data/products';
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'AL SANDI FARM — Telur, Ayam Kampung, DOC KUB & Pakan Ternak Toili',
+    title: 'AL SANDI FARM — Peternakan Ayam KUB di Toili, Banggai',
     description:
-      'AL SANDI FARM menghadirkan profil peternakan dan toko online Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak di Toili, Kabupaten Banggai.',
+      'Peternakan ayam di Mansahang, Toili, Kabupaten Banggai, Sulawesi Tengah. Jual telur ayam kampung dan horn, DOC dan bibit ayam KUB, serta pakan ternak.',
   },
   about: {
     path: '/tentang-kami',
-    title: 'Tentang Kami — AL SANDI FARM Toili',
+    title: 'Tentang AL SANDI FARM — Peternakan Ayam Mansahang, Toili',
     description:
       'Kenali profil, lingkungan peternakan, fokus usaha, visi, dan misi AL SANDI FARM di Toili, Kabupaten Banggai.',
   },
   products: {
     path: '/produk',
-    title: 'Toko Online & Katalog Produk — AL SANDI FARM Toili',
+    title: 'Jual Telur, DOC Ayam KUB & Pakan Ternak di Banggai',
     description:
       'Belanja Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak dari AL SANDI FARM.',
   },
@@ -36,7 +36,7 @@ export const pageSeo = {
   },
   contact: {
     path: '/kontak',
-    title: 'Kontak — AL SANDI FARM Toili, Banggai',
+    title: 'Kontak AL SANDI FARM — Peternakan Ayam Toili, Banggai',
     description:
       'Hubungi AL SANDI FARM di Toili, Kabupaten Banggai untuk informasi Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak.',
   },
@@ -57,12 +57,12 @@ export const pageSeo = {
 };
 
 export const productSeo = (product: Product) => ({
-  title: `${product.name} — AL SANDI FARM`,
-  description: product.shortDescription,
+  title: `Jual ${product.name} di Toili, Banggai — AL SANDI FARM`,
+  description: `${product.shortDescription} Pesan via WhatsApp ke AL SANDI FARM, Toili, Banggai.`,
 });
 
 export const categorySeo = (category: Category) => ({
-  title: `${category.name} — AL SANDI FARM Toili`,
+  title: `${category.name} di Toili, Banggai — AL SANDI FARM`,
   description: category.description,
 });
 
