@@ -6,6 +6,7 @@
   <url><loc>https://alsandifarm.com/galeri</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://alsandifarm.com/artikel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alsandifarm.com/kontak</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alsandifarm.com/area-pengiriman</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- Kategori produk -->
   <url><loc>https://alsandifarm.com/kategori/telur-segar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

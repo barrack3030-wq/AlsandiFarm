@@ -11,6 +11,7 @@ const quickLinks = [
   { to: '/keranjang', label: 'Keranjang' },
   { to: '/galeri', label: 'Galeri' },
   { to: '/artikel', label: 'Artikel' },
+  { to: '/area-pengiriman', label: 'Area Pengiriman' },
   { to: '/kontak', label: 'Kontak' },
 ];
 

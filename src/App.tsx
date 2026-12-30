@@ -10,6 +10,7 @@ import { CartPage } from './pages/CartPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ContactPage } from './pages/ContactPage';
+import { DeliveryAreaPage } from './pages/DeliveryAreaPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -34,6 +35,7 @@ export default function App() {
                 <Route path="/galeri" element={<GalleryPage />} />
                 <Route path="/artikel" element={<ArticlesPage />} />
                 <Route path="/artikel/:slug" element={<ArticleDetailPage />} />
+                <Route path="/area-pengiriman" element={<DeliveryAreaPage />} />
                 <Route path="/kontak" element={<ContactPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>

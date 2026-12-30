@@ -40,6 +40,12 @@ export const pageSeo = {
     description:
       'Hubungi AL SANDI FARM di Toili, Kabupaten Banggai untuk informasi Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak.',
   },
+  delivery: {
+    path: '/area-pengiriman',
+    title: 'Pengiriman DOC KUB, Telur & Pakan se-Sulawesi Tengah',
+    description:
+      'AL SANDI FARM di Toili, Banggai melayani pesanan DOC dan bibit ayam KUB, telur, dan pakan ternak untuk Luwuk, Palu, Morowali, Poso, dan seluruh Sulawesi Tengah.',
+  },
   cart: {
     path: '/keranjang',
     title: 'Keranjang Belanja — AL SANDI FARM',
