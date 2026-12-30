@@ -122,11 +122,11 @@ export function AboutPage() {
             <figure className="mx-auto max-w-md">
               <img
                 src={brandAssets.pemilik}
-                alt="Pemilik AL SANDI FARM"
+                alt="Joko Purnomo, S.Pd., pimpinan AL SANDI FARM"
                 className="aspect-[3/4] w-full rounded-2xl border border-[#1B3B2B]/10 object-cover object-top"
               />
               <figcaption className="mt-3 text-center text-sm font-medium text-[#1B3B2B]">
-                Pemilik AL SANDI FARM
+                Joko Purnomo, S.Pd. — Pimpinan AL SANDI FARM
               </figcaption>
             </figure>
           </div>
@@ -137,15 +137,16 @@ export function AboutPage() {
               {siteConfig.tagline}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#222624]/85">
-              AL SANDI FARM merupakan usaha yang bergerak dalam bidang peternakan unggas dan
-              penyediaan berbagai kebutuhan peternakan. Berlokasi di Toili, Kabupaten Banggai,
-              AL SANDI FARM hadir untuk mendukung kebutuhan produk unggas dan perlengkapan
-              peternakan.
+              AL SANDI FARM merupakan usaha peternakan yang berlokasi di Mansahang, Kecamatan Toili, Kabupaten Banggai, Sulawesi Tengah. Dipimpin oleh Joko Purnomo, S.Pd., AL SANDI FARM telah menjalankan usaha di bidang peternakan selama kurang lebih 10 tahun.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
-              Melalui penggabungan profil peternakan dan katalog toko online, kami berupaya
-              memberikan informasi produk yang jelas, pelayanan komunikasi yang mudah
-              dijangkau, serta alur pemesanan yang praktis melalui WhatsApp.
+              Berdiri di atas lahan seluas 5.000 m², AL SANDI FARM terus mengembangkan kegiatan usaha peternakan serta penyediaan berbagai kebutuhan unggas, mulai dari telur ayam kampung, telur ayam horn, daging ayam kampung, DOC dan bibit ayam KUB, hingga pakan ternak.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
+              Bagi kami, peternakan bukan sekadar kegiatan usaha, tetapi juga bagian dari upaya membangun kemandirian ekonomi masyarakat. Karena itu, AL SANDI FARM secara rutin memberikan pendampingan dan berbagi pengetahuan kepada para petani dan peternak di lingkungan sekitar, agar mereka dapat mengembangkan usaha secara lebih baik dan berkelanjutan.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
+              Dengan pengalaman, semangat untuk terus berkembang, serta komitmen untuk tumbuh bersama masyarakat, AL SANDI FARM berupaya menjadi mitra terpercaya dalam mendukung kemajuan sektor pertanian dan peternakan di Kabupaten Banggai dan sekitarnya.
             </p>
           </Reveal>
         </div>
