@@ -1,0 +1,226 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
+import { siteConfig } from '../config/site';
+import { cn } from '../lib/utils';
+import { useCart } from './CartContext';
+import { FARM_EASE } from './MotionPrimitives';
+import { useWhatsApp } from './WhatsAppContext';
+
+const navLinks = [
+  { to: '/', label: 'Beranda', end: true },
+  { to: '/tentang-kami', label: 'Tentang Kami', end: false },
+  { to: '/produk', label: 'Produk', end: false },
+  { to: '/galeri', label: 'Galeri', end: false },
+  { to: '/artikel', label: 'Artikel', end: false },
+  { to: '/kontak', label: 'Kontak', end: false },
+];
+
+export function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const { totalQuantity, openCart, badgePulseKey } = useCart();
+  const { openWhatsApp } = useWhatsApp();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
+  return (
+    <header
+      className={cn(
+        'sticky top-0 z-40 border-b bg-[#3B1B0D] text-[#FFFDF8] transition-all duration-300',
+        scrolled
+          ? 'border-[#F7E8C8]/15 bg-[#3B1B0D]/95 backdrop-blur-md'
+          : 'border-[#F7E8C8]/10 bg-[#3B1B0D]'
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:h-[72px] sm:px-8">
+        {/* Official Brand Logo */}
+        <Link
+          to="/"
+          aria-label="Beranda AL SANDI FARM"
+          className="group flex shrink-0 items-center gap-3 whitespace-nowrap"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FFFDF8] p-0.5 ring-1 ring-[#F2A900]/50 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+            <img
+              src={siteConfig.logoUrl}
+              alt={siteConfig.logoAlt}
+              className="h-full w-full scale-[1.06] rounded-full object-cover"
+              referrerPolicy="no-referrer"
+            />
+          </span>
+          <span className="font-display text-sm font-semibold tracking-wide text-[#FFFDF8] sm:text-[15px]">
+            {siteConfig.brandName}
+          </span>
+        </Link>
+
+        {/* Minimal Desktop Navigation */}
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-8 lg:flex">
+          {navLinks.map((item) => {
+            const isProductAlias =
+              item.to === '/produk' &&
+              (location.pathname.startsWith('/kategori/') ||
+                location.pathname === '/keranjang' ||
+                location.pathname === '/checkout');
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  cn(
+                    'relative py-1 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200',
+                    isActive || isProductAlias
+                      ? 'text-[#FFFDF8]'
+                      : 'text-[#F7E8C8]/75 hover:text-[#FFFDF8]'
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>{item.label}</span>
+                    {(isActive || isProductAlias) && (
+                      <motion.span
+                        layoutId="header-active-underline"
+                        transition={{ duration: 0.28, ease: FARM_EASE }}
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-1 h-[1.5px] bg-[#F2A900]"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        {/* Minimal Actions: Cart + WhatsApp CTA */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`Buka keranjang belanja (${totalQuantity} item)`}
+            className="relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-[#F7E8C8] transition-colors hover:bg-[#FFFDF8]/10 hover:text-[#FFFDF8] cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <ShoppingBag className="h-4 w-4 shrink-0" />
+            <motion.span
+              key={badgePulseKey}
+              initial={badgePulseKey > 0 ? { scale: 1.35 } : false}
+              animate={{ scale: 1 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+              className={cn(
+                'inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full px-1 text-[11px] font-semibold tabular-nums',
+                totalQuantity > 0
+                  ? 'bg-[#F2A900] text-[#3B1B0D]'
+                  : 'bg-[#F7E8C8]/15 text-[#FFFDF8]'
+              )}
+            >
+              {totalQuantity}
+            </motion.span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openWhatsApp(undefined, 'Konsultasi AL SANDI FARM')}
+            className="hidden h-10 items-center justify-center gap-2 rounded-full bg-[#F2A900] px-5 text-[13px] font-semibold text-[#3B1B0D] transition-colors duration-200 hover:bg-[#D99500] whitespace-nowrap shrink-0 cursor-pointer lg:inline-flex"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FFFDF8] transition-colors hover:bg-[#FFFDF8]/10 lg:hidden cursor-pointer"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Calm Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: FARM_EASE }}
+            className="overflow-hidden border-t border-[#F7E8C8]/12 bg-[#3B1B0D] lg:hidden"
+          >
+            <div className="px-5 pb-6 pt-2">
+              <nav aria-label="Navigasi seluler" className="flex flex-col divide-y divide-[#F7E8C8]/10">
+                {navLinks.map((item) => {
+                  const isProductAlias =
+                    item.to === '/produk' && location.pathname.startsWith('/kategori/');
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) =>
+                        cn(
+                          'flex min-h-[48px] items-center text-[15px] font-medium transition-colors',
+                          isActive || isProductAlias
+                            ? 'text-[#F2A900]'
+                            : 'text-[#F7E8C8]/90 hover:text-[#FFFDF8]'
+                        )
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  );
+                })}
+                <Link
+                  to="/keranjang"
+                  className="flex min-h-[48px] items-center justify-between text-[15px] font-medium text-[#F7E8C8]/90 hover:text-[#FFFDF8]"
+                >
+                  <span>Keranjang Belanja</span>
+                  <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-[#F2A900] px-1.5 text-[11px] font-semibold tabular-nums text-[#3B1B0D]">
+                    {totalQuantity}
+                  </span>
+                </Link>
+              </nav>
+              <div className="mt-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openWhatsApp(undefined, 'Konsultasi AL SANDI FARM');
+                  }}
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#F2A900] px-5 text-sm font-semibold text-[#3B1B0D] transition-colors hover:bg-[#D99500] cursor-pointer"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Hubungi via WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
