@@ -16,7 +16,6 @@ import { GalleryGrid } from '../components/GalleryGrid';
 import { WaveDivider } from '../components/WaveDivider';
 import {
   FARM_EASE,
-  ParallaxFrame,
   Reveal,
   StaggerGroup,
   StaggerItem,
@@ -120,11 +119,16 @@ export function AboutPage() {
       <section className="bg-[#FAF8F5] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
           <div className="lg:col-span-5">
-            <ParallaxFrame
-              src={brandAssets.telurSegar}
-              alt="Telur segar dari AL SANDI FARM"
-              className="h-full min-h-[300px] rounded-2xl border border-[#1B3B2B]/10"
-            />
+            <figure className="mx-auto max-w-md">
+              <img
+                src={brandAssets.pemilik}
+                alt="Pemilik AL SANDI FARM"
+                className="aspect-[3/4] w-full rounded-2xl border border-[#1B3B2B]/10 object-cover object-top"
+              />
+              <figcaption className="mt-3 text-center text-sm font-medium text-[#1B3B2B]">
+                Pemilik AL SANDI FARM
+              </figcaption>
+            </figure>
           </div>
 
           <Reveal className="flex flex-col justify-center lg:col-span-7">

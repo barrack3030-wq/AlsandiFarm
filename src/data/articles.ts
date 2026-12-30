@@ -32,9 +32,9 @@ export const articles: Article[] = [
     readingTime: '4 menit baca',
     excerpt:
       'Langkah-langkah umum dalam mengamati ciri fisik dan kesiapan kandang sebelum memilih bibit ayam (DOC) untuk budidaya.',
-    image: brandAssets.heroFarm,
-    imageAlt: 'Kandang ayam yang bersih dan terang untuk pemeliharaan bibit',
-    imagePosition: 'object-left',
+    image: brandAssets.boxBrooder,
+    imageAlt: 'Kotak pemeliharaan anak ayam dengan lampu penghangat',
+    imagePosition: 'object-center',
     sections: [
       {
         heading: 'Mengapa pemilihan awal menentukan keberhasilan',
@@ -74,7 +74,7 @@ export const articles: Article[] = [
     excerpt:
       'Gambaran umum mengenai kandang, kebersihan, dan pola perawatan rutin bagi peternak yang ingin memelihara ayam kampung.',
     image: brandAssets.ayamKampung,
-    imageAlt: 'Sekelompok ayam kampung berjalan di pekarangan kandang kayu',
+    imageAlt: 'Sekelompok ayam muda di kandang beralas sekam',
     imagePosition: 'object-center',
     sections: [
       {

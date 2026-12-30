@@ -71,13 +71,24 @@ export const siteConfig = {
  * Aset visual terpusat agar pemilik mudah mengganti foto tanpa mengedit komponen.
  */
 export const brandAssets = {
-  heroFarm: asset + 'hero_poultry_farm_1798597245543.jpg',
-  ayamKampung: asset + 'ayam_kampung_farm_1798597246195.jpg',
-  telurSegar: asset + 'telur_segar_basket_1798597246181.jpg',
+  heroFarm: asset + 'hero_kandang.jpg',
+  ayamKampung: asset + 'ayam_kampung.jpg',
+  telurSegar: asset + 'telur_kampung.jpg',
   telurHorn: asset + 'telur_horn_clean_1798615021401.jpg',
-  docKub: asset + 'doc_ayam_kub_editorial_1798614997694.jpg',
+  docKub: asset + 'hero_doc.jpg',
   dagingKampung: asset + 'daging_ayam_kampung_editorial_1798614998164.jpg',
   pakanAyam: asset + 'pakan_ayam_grain_1798597247578.jpg',
+  pemilik: asset + 'pemilik.jpg',
+  kegiatan: asset + 'kegiatan_bimtek_kub.jpg',
+  kandangBaterai: asset + 'kandang_baterai.jpg',
+  kandangAyamMuda: asset + 'kandang_ayam_muda.jpg',
+  kandangPembesaran: asset + 'kandang_pembesaran.jpg',
+  kandangBerjaring: asset + 'kandang_berjaring.jpg',
+  bibitKub: asset + 'bibit_kub.jpg',
+  indukanTelur: asset + 'indukan_doc_telur.jpg',
+  boxBrooder: asset + 'box_brooder.jpg',
+  docKubPenuh: asset + 'doc_kub.jpg',
+  mesinTetas: asset + 'mesin_tetas.jpg',
 } as const;
 
 export const isWhatsAppConfigured = (): boolean => {

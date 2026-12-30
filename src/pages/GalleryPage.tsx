@@ -13,7 +13,7 @@ export function GalleryPage() {
   usePageSeo({
     title: 'Galeri Peternakan — AL SANDI FARM Toili',
     description:
-      'Lihat dokumentasi ayam kampung, bibit KUB, telur ayam kampung dan horn, pakan ternak, dan aktivitas peternakan AL SANDI FARM di Toili.',
+      'Lihat dokumentasi ayam kampung, bibit KUB, telur, dan aktivitas peternakan AL SANDI FARM di Toili.',
   });
 
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('Semua');
@@ -65,15 +65,6 @@ export function GalleryPage() {
           <div className="mt-10">
             <GalleryGrid items={visibleItems} columns="3" />
           </div>
-
-          <p className="mt-10 text-xs leading-relaxed text-[#5B635E]">
-            Catatan: Foto pada galeri dapat diganti dengan dokumentasi asli AL SANDI FARM
-            melalui file{' '}
-            <code className="bg-[#EAE5DA] px-1.5 py-0.5 text-[#1B3B2B]">
-              src/data/gallery.ts
-            </code>
-            .
-          </p>
         </div>
       </section>
     </>

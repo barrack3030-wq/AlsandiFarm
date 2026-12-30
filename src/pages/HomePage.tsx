@@ -27,7 +27,7 @@ const heroSlides = [
     subheadline:
       'AL SANDI FARM menghadirkan Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak.',
     image: brandAssets.heroFarm,
-    alt: 'Kandang ayam terbuka AL SANDI FARM pada pagi hari',
+    alt: 'Kandang pembesaran ayam AL SANDI FARM',
     ctaLabel: 'Lihat Katalog',
     ctaTo: '/produk',
     secondaryLabel: 'Tentang Kami',
@@ -53,7 +53,7 @@ const heroSlides = [
     subheadline:
       'Mendukung peternak lokal melalui ketersediaan DOC Ayam KUB, Bibit Ayam KUB, serta Pakan Ternak bernutrisi.',
     image: brandAssets.docKub,
-    alt: 'DOC Ayam KUB sehat dalam kotak pemeliharaan kayu yang bersih',
+    alt: 'Anak ayam KUB di kotak pemeliharaan',
     ctaLabel: 'Lihat DOC & Bibit',
     ctaTo: '/kategori/doc-dan-bibit-kub',
     secondaryLabel: 'Lihat Pakan Ternak',

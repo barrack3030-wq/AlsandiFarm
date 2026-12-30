@@ -33,7 +33,7 @@ export const categories: Category[] = [
     description:
       'Menyediakan pilihan Telur Ayam Kampung dan Telur Ayam Horn segar dari peternakan AL SANDI FARM di Toili.',
     image: brandAssets.telurSegar,
-    imageAlt: 'Telur ayam kampung dan telur ayam horn segar dalam keranjang bambu',
+    imageAlt: 'Telur ayam kampung di rak telur',
     imagePosition: 'object-center',
     illustrationKey: 'eggs',
   },

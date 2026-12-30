@@ -83,7 +83,7 @@ export const products: Product[] = [
     purchaseMode: 'direct_cart',
     isSampleInventory: true,
     image: brandAssets.telurSegar,
-    imageAlt: 'Telur ayam kampung segar dalam keranjang bambu',
+    imageAlt: 'Telur ayam kampung di rak telur',
     imagePosition: 'object-center',
     illustrationKey: 'eggs',
     specifications: [
@@ -108,7 +108,7 @@ export const products: Product[] = [
     purchaseMode: 'inquiry_only',
     isSampleInventory: true,
     image: brandAssets.docKub,
-    imageAlt: 'DOC Ayam KUB sehat dalam kotak pemeliharaan kayu yang bersih',
+    imageAlt: 'Anak ayam KUB di kotak pemeliharaan',
     imagePosition: 'object-center',
     illustrationKey: 'chick',
     specifications: [
@@ -133,8 +133,8 @@ export const products: Product[] = [
     purchaseMode: 'inquiry_only',
     isSampleInventory: true,
     image: brandAssets.ayamKampung,
-    imageAlt: 'Bibit Ayam KUB di area peternakan terbuka',
-    imagePosition: 'object-right',
+    imageAlt: 'Bibit Ayam KUB di kandang beralas sekam',
+    imagePosition: 'object-center',
     illustrationKey: 'chick',
     specifications: [
       { label: 'Kategori', value: 'DOC & Bibit Ayam KUB' },

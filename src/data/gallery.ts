@@ -4,8 +4,7 @@ export type GalleryCategory =
   | 'Semua'
   | 'Kandang & Aktivitas'
   | 'Ayam & Bibit KUB'
-  | 'Telur Segar'
-  | 'Pakan Ternak';
+  | 'Telur Segar';
 
 export interface GalleryItem {
   id: string;
@@ -22,75 +21,101 @@ export const galleryCategories: GalleryCategory[] = [
   'Kandang & Aktivitas',
   'Ayam & Bibit KUB',
   'Telur Segar',
-  'Pakan Ternak',
 ];
 
 /**
  * DATA GALERI FOTO AL SANDI FARM
- * Fokus pada aktivitas kandang, ayam kampung & KUB, telur segar, serta pakan ternak.
+ * Fokus pada aktivitas kandang, ayam kampung & KUB, serta telur segar.
  */
 export const galleryItems: GalleryItem[] = [
   {
-    id: 'kandang-utama',
-    title: 'Suasana Kandang Pagi Hari',
+    id: 'kandang-pembesaran',
+    title: 'Kandang Pembesaran',
     category: 'Kandang & Aktivitas',
-    caption: 'Sirkulasi udara terbuka dan pencahayaan alami di area pemeliharaan unggas.',
-    image: brandAssets.heroFarm,
-    imageAlt: 'Kandang kayu terbuka dengan ayam putih dan coklat di pagi hari',
-    imagePosition: 'object-center',
-  },
-  {
-    id: 'ayam-kampung-kub',
-    title: 'Ayam Kampung & Bibit KUB',
-    category: 'Ayam & Bibit KUB',
-    caption: 'Ayam kampung dengan bulu sehat beraktivitas di area peternakan.',
-    image: brandAssets.ayamKampung,
-    imageAlt: 'Ayam kampung coklat dan tembaga di halaman kandang',
-    imagePosition: 'object-center',
-  },
-  {
-    id: 'telur-segar-keranjang',
-    title: 'Telur Ayam Kampung & Horn',
-    category: 'Telur Segar',
-    caption: 'Telur ayam kampung dan telur ayam horn segar ditata rapi di keranjang bambu.',
-    image: brandAssets.telurSegar,
-    imageAlt: 'Telur ayam segar dalam keranjang anyaman bambu di meja kayu',
-    imagePosition: 'object-center',
-  },
-  {
-    id: 'pakan-ternak-karung',
-    title: 'Persediaan Pakan Ternak',
-    category: 'Pakan Ternak',
-    caption: 'Pilihan pakan ternak bernutrisi untuk menunjang kebutuhan harian unggas.',
-    image: brandAssets.pakanAyam,
-    imageAlt: 'Pakan ternak butiran dan jagung dalam karung goni',
-    imagePosition: 'object-center',
+    caption: 'Petak-petak kandang pembesaran dengan tempat pakan dan minum.',
+    image: brandAssets.kandangPembesaran,
+    imageAlt: 'Puluhan ayam muda di kandang berjaring',
+    imagePosition: 'object-[center_75%]',
   },
   {
     id: 'doc-ayam-kub',
-    title: 'Pemeliharaan DOC Ayam KUB',
+    title: 'DOC Ayam KUB',
     category: 'Ayam & Bibit KUB',
-    caption: 'Area pemeliharaan DOC yang bersih, hangat, dan kering pada masa awal pertumbuhan.',
-    image: brandAssets.docKub,
-    imageAlt: 'DOC Ayam KUB sehat dalam kotak kayu dengan alas serutan kering',
+    caption: 'Anak ayam umur dini di kotak pemeliharaan yang dihangatkan.',
+    image: brandAssets.docKubPenuh,
+    imageAlt: 'Anak ayam berkumpul di sekitar tempat minum',
     imagePosition: 'object-center',
   },
   {
-    id: 'telur-horn-pilihan',
-    title: 'Telur Ayam Horn',
+    id: 'mesin-tetas',
+    title: 'Mesin Tetas Telur',
+    category: 'Kandang & Aktivitas',
+    caption: 'Mesin tetas dengan pengatur suhu untuk menetaskan telur.',
+    image: brandAssets.mesinTetas,
+    imageAlt: 'Mesin tetas berisi rak telur',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'kegiatan-bimtek',
+    title: 'Bimbingan Teknis Ayam KUB',
+    category: 'Kandang & Aktivitas',
+    caption: 'Pemilik AL SANDI FARM mengikuti sosialisasi dan bimbingan teknis budidaya ternak ayam KUB.',
+    image: brandAssets.kegiatan,
+    imageAlt: 'Peserta sosialisasi budidaya ayam KUB duduk di meja pertemuan',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'bibit-kub',
+    title: 'Bibit Ayam KUB',
+    category: 'Ayam & Bibit KUB',
+    caption: 'Ayam muda di kandang beralas sekam.',
+    image: brandAssets.bibitKub,
+    imageAlt: 'Ayam muda hitam dan putih di kandang beralas sekam',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'box-brooder',
+    title: 'Kotak Penghangat DOC',
+    category: 'Ayam & Bibit KUB',
+    caption: 'Kotak pemeliharaan DOC dengan lampu penghangat.',
+    image: brandAssets.boxBrooder,
+    imageAlt: 'Anak ayam di dalam kotak berpenutup kawat dengan lampu',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'telur',
+    title: 'Telur dan Pemeliharaan DOC',
     category: 'Telur Segar',
-    caption: 'Penataan telur ayam horn segar bercangkang halus sebelum dikirim ke pelanggan.',
-    image: brandAssets.telurHorn,
-    imageAlt: 'Telur ayam horn segar pada wadah keramik putih bersih',
+    caption: 'Telur yang baru dikumpulkan di samping kotak pemeliharaan.',
+    image: brandAssets.indukanTelur,
+    imageAlt: 'Rak telur di samping kotak pemeliharaan anak ayam',
+    imagePosition: 'object-bottom',
+  },
+  {
+    id: 'kandang-baterai',
+    title: 'Kandang Baterai',
+    category: 'Kandang & Aktivitas',
+    caption: 'Deretan kandang kayu dengan saluran pakan dan air.',
+    image: brandAssets.kandangBaterai,
+    imageAlt: 'Lorong kandang baterai dari kayu',
     imagePosition: 'object-center',
   },
   {
-    id: 'daging-ayam-kampung',
-    title: 'Daging Ayam Kampung Segar',
+    id: 'kandang-berjaring',
+    title: 'Kandang Berjaring',
+    category: 'Kandang & Aktivitas',
+    caption: 'Kandang dengan dinding jaring agar udara mengalir.',
+    image: brandAssets.kandangBerjaring,
+    imageAlt: 'Ayam di kandang berdinding jaring',
+    imagePosition: 'object-[center_70%]',
+  },
+  {
+    id: 'ayam-muda',
+    title: 'Ayam Muda',
     category: 'Ayam & Bibit KUB',
-    caption: 'Penyajian higienis daging ayam kampung segar untuk kebutuhan dapur maupun kuliner.',
-    image: brandAssets.dagingKampung,
-    imageAlt: 'Daging ayam kampung segar bersih di atas kertas cokelat alami dan papan kayu',
+    caption: 'Ayam muda dengan tempat pakan dan minum di kandangnya.',
+    image: brandAssets.kandangAyamMuda,
+    imageAlt: 'Ayam muda di kandang beralas tanah',
     imagePosition: 'object-center',
   },
 ];
