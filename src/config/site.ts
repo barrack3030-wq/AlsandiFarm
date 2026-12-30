@@ -28,17 +28,17 @@ export const siteConfig = {
    * LOKASI USAHA
    */
   location: {
-    short: 'Toili — Banggai, Indonesia',
-    district: 'Toili',
+    short: 'Mansahang, Toili — Banggai, Indonesia',
+    district: 'Mansahang, Kecamatan Toili',
     regency: 'Kabupaten Banggai',
     province: 'Sulawesi Tengah',
     country: 'Indonesia',
-    full: 'Toili, Kabupaten Banggai, Sulawesi Tengah, Indonesia',
+    full: 'Mansahang, Kecamatan Toili, Kabupaten Banggai, Sulawesi Tengah, Indonesia',
     note: 'Silakan hubungi kami terlebih dahulu untuk panduan rute lokasi usaha di wilayah Toili.',
     mapEmbedUrl:
       'https://www.openstreetmap.org/export/embed.html?bbox=122.1800%2C-1.4800%2C122.4600%2C-1.2600&layer=mapnik',
     mapExternalUrl:
-      'https://www.google.com/maps/search/?api=1&query=Toili,+Kabupaten+Banggai,+Sulawesi+Tengah,+Indonesia',
+      'https://www.google.com/maps/search/?api=1&query=Mansahang,+Toili,+Kabupaten+Banggai,+Sulawesi+Tengah,+Indonesia',
   },
 
   /**
