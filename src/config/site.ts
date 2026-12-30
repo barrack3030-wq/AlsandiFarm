@@ -5,6 +5,8 @@
  * email, jam operasional, dan tautan media sosial cukup dari file ini.
  */
 
+const asset = import.meta.env.BASE_URL + 'src/assets/images/';
+
 export const siteConfig = {
   brandName: 'AL SANDI FARM',
   tagline: 'ONLY THE BEST FOR YOUR FARM.',
@@ -19,7 +21,7 @@ export const siteConfig = {
    * 1. Letakkan file asli di: public/images/logo/al-sandi-farm-logo.png
    * 2. Ubah nilai logoUrl di bawah menjadi: '/images/logo/al-sandi-farm-logo.png'
    */
-  logoUrl: '/src/assets/images/al_sandi_farm_logo_1798597247160.jpg',
+  logoUrl: asset + 'al_sandi_farm_logo_1798597247160.jpg',
   logoAlt: 'Logo resmi AL SANDI FARM — Fresh Poultry Meat & Egg',
 
   /**
@@ -69,13 +71,13 @@ export const siteConfig = {
  * Aset visual terpusat agar pemilik mudah mengganti foto tanpa mengedit komponen.
  */
 export const brandAssets = {
-  heroFarm: '/src/assets/images/hero_poultry_farm_1798597245543.jpg',
-  ayamKampung: '/src/assets/images/ayam_kampung_farm_1798597246195.jpg',
-  telurSegar: '/src/assets/images/telur_segar_basket_1798597246181.jpg',
-  telurHorn: '/src/assets/images/telur_horn_clean_1798615021401.jpg',
-  docKub: '/src/assets/images/doc_ayam_kub_editorial_1798614997694.jpg',
-  dagingKampung: '/src/assets/images/daging_ayam_kampung_editorial_1798614998164.jpg',
-  pakanAyam: '/src/assets/images/pakan_ayam_grain_1798597247578.jpg',
+  heroFarm: asset + 'hero_poultry_farm_1798597245543.jpg',
+  ayamKampung: asset + 'ayam_kampung_farm_1798597246195.jpg',
+  telurSegar: asset + 'telur_segar_basket_1798597246181.jpg',
+  telurHorn: asset + 'telur_horn_clean_1798615021401.jpg',
+  docKub: asset + 'doc_ayam_kub_editorial_1798614997694.jpg',
+  dagingKampung: asset + 'daging_ayam_kampung_editorial_1798614998164.jpg',
+  pakanAyam: asset + 'pakan_ayam_grain_1798597247578.jpg',
 } as const;
 
 export const isWhatsAppConfigured = (): boolean => {

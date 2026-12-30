@@ -21,7 +21,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <WhatsAppProvider>
         <CartProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <Layout>
               <Routes>
                 <Route path="/" element={<HomePage />} />

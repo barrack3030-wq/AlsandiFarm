@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alsandifarm.example.com/sitemap.xml
+Sitemap: https://barrack3030-wq.github.io/AlsandiFarm/sitemap.xml

@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Nama repo GitHub Pages. Ganti menjadi '/' jika memakai domain sendiri.
+    base: '/AlsandiFarm/',
     plugins: [
       react(),
       tailwindcss(),
