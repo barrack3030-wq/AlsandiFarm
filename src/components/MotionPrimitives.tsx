@@ -126,7 +126,7 @@ export function ParallaxFrame({
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
 
   return (
-    <div ref={ref} className={cn('relative overflow-hidden bg-[#F7E8C8]', className)}>
+    <div ref={ref} className={cn('relative overflow-hidden bg-[#EAE5DA]', className)}>
       <motion.img
         src={src}
         alt={alt}
@@ -147,7 +147,7 @@ export function EditorialRule({ className }: { className?: string }) {
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.65, ease: FARM_EASE }}
-      className={cn('h-px origin-left bg-[#3B1B0D]/15', className)}
+      className={cn('h-px origin-left bg-[#1B3B2B]/15', className)}
     />
   );
 }

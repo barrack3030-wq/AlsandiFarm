@@ -78,7 +78,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div className="border border-[#3B1B0D]/15 bg-[#FBF3E2] px-4 py-3 text-xs leading-relaxed text-[#3B1B0D]">
+      <div className="border border-[#1B3B2B]/15 bg-[#F3EFE7] px-4 py-3 text-xs leading-relaxed text-[#1B3B2B]">
         Formulir ini menyusun pesan otomatis untuk dilanjutkan melalui <strong>WhatsApp</strong>
         {!isWhatsAppConfigured()
           ? ' (nomor resmi masih berupa placeholder di src/config/site.ts, sehingga pratinjau pesan akan ditampilkan).'
@@ -88,8 +88,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[#3B1B0D]">
-            Nama <span className="text-[#B52A1D]">*</span>
+          <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[#1B3B2B]">
+            Nama <span className="text-[#8C6A12]">*</span>
           </label>
           <input
             id="contact-name"
@@ -98,10 +98,10 @@ export function ContactForm() {
             onChange={(e) => updateField('name', e.target.value)}
             placeholder="Nama lengkap Anda"
             aria-invalid={Boolean(errors.name)}
-            className="min-h-[44px] w-full border border-[#3B1B0D]/20 bg-[#FFFDF8] px-3.5 py-2.5 text-sm text-[#29231F] placeholder:text-[#66584E]/60 focus:border-[#3B1B0D] focus:outline-none"
+            className="min-h-[44px] w-full border border-[#1B3B2B]/20 bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#222624] placeholder:text-[#5B635E]/60 focus:border-[#1B3B2B] focus:outline-none"
           />
           {errors.name && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B52A1D]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#8C6A12]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{errors.name}</span>
             </p>
@@ -109,8 +109,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-wa" className="mb-1.5 block text-sm font-semibold text-[#3B1B0D]">
-            Nomor WhatsApp <span className="text-[#B52A1D]">*</span>
+          <label htmlFor="contact-wa" className="mb-1.5 block text-sm font-semibold text-[#1B3B2B]">
+            Nomor WhatsApp <span className="text-[#8C6A12]">*</span>
           </label>
           <input
             id="contact-wa"
@@ -119,10 +119,10 @@ export function ContactForm() {
             onChange={(e) => updateField('whatsapp', e.target.value)}
             placeholder="Contoh: 0812xxxxxxxx"
             aria-invalid={Boolean(errors.whatsapp)}
-            className="min-h-[44px] w-full border border-[#3B1B0D]/20 bg-[#FFFDF8] px-3.5 py-2.5 text-sm text-[#29231F] placeholder:text-[#66584E]/60 focus:border-[#3B1B0D] focus:outline-none"
+            className="min-h-[44px] w-full border border-[#1B3B2B]/20 bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#222624] placeholder:text-[#5B635E]/60 focus:border-[#1B3B2B] focus:outline-none"
           />
           {errors.whatsapp && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B52A1D]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#8C6A12]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{errors.whatsapp}</span>
             </p>
@@ -132,8 +132,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#3B1B0D]">
-            Email <span className="font-normal text-[#66584E]">(opsional)</span>
+          <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#1B3B2B]">
+            Email <span className="font-normal text-[#5B635E]">(opsional)</span>
           </label>
           <input
             id="contact-email"
@@ -142,10 +142,10 @@ export function ContactForm() {
             onChange={(e) => updateField('email', e.target.value)}
             placeholder="nama@contoh.com"
             aria-invalid={Boolean(errors.email)}
-            className="min-h-[44px] w-full border border-[#3B1B0D]/20 bg-[#FFFDF8] px-3.5 py-2.5 text-sm text-[#29231F] placeholder:text-[#66584E]/60 focus:border-[#3B1B0D] focus:outline-none"
+            className="min-h-[44px] w-full border border-[#1B3B2B]/20 bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#222624] placeholder:text-[#5B635E]/60 focus:border-[#1B3B2B] focus:outline-none"
           />
           {errors.email && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B52A1D]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#8C6A12]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{errors.email}</span>
             </p>
@@ -153,8 +153,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-semibold text-[#3B1B0D]">
-            Subjek <span className="text-[#B52A1D]">*</span>
+          <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-semibold text-[#1B3B2B]">
+            Subjek <span className="text-[#8C6A12]">*</span>
           </label>
           <input
             id="contact-subject"
@@ -163,10 +163,10 @@ export function ContactForm() {
             onChange={(e) => updateField('subject', e.target.value)}
             placeholder="Misalnya: Tanya stok DOC Ayam KUB"
             aria-invalid={Boolean(errors.subject)}
-            className="min-h-[44px] w-full border border-[#3B1B0D]/20 bg-[#FFFDF8] px-3.5 py-2.5 text-sm text-[#29231F] placeholder:text-[#66584E]/60 focus:border-[#3B1B0D] focus:outline-none"
+            className="min-h-[44px] w-full border border-[#1B3B2B]/20 bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#222624] placeholder:text-[#5B635E]/60 focus:border-[#1B3B2B] focus:outline-none"
           />
           {errors.subject && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B52A1D]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#8C6A12]">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{errors.subject}</span>
             </p>
@@ -175,8 +175,8 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#3B1B0D]">
-          Pesan <span className="text-[#B52A1D]">*</span>
+        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#1B3B2B]">
+          Pesan <span className="text-[#8C6A12]">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -185,10 +185,10 @@ export function ContactForm() {
           onChange={(e) => updateField('message', e.target.value)}
           placeholder="Tuliskan kebutuhan produk atau pertanyaan Anda secara singkat..."
           aria-invalid={Boolean(errors.message)}
-          className="w-full resize-y border border-[#3B1B0D]/20 bg-[#FFFDF8] px-3.5 py-2.5 text-sm leading-relaxed text-[#29231F] placeholder:text-[#66584E]/60 focus:border-[#3B1B0D] focus:outline-none"
+          className="w-full resize-y border border-[#1B3B2B]/20 bg-[#FAF8F5] px-3.5 py-2.5 text-sm leading-relaxed text-[#222624] placeholder:text-[#5B635E]/60 focus:border-[#1B3B2B] focus:outline-none"
         />
         {errors.message && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B52A1D]">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#8C6A12]">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
             <span>{errors.message}</span>
           </p>
@@ -197,7 +197,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#F2A900] px-6 py-3 text-sm font-bold text-[#3B1B0D] transition-colors hover:bg-[#D99500] sm:w-auto cursor-pointer"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#C59B27] px-6 py-3 text-sm font-bold text-[#1B3B2B] transition-colors hover:bg-[#AD851D] sm:w-auto cursor-pointer"
       >
         <MessageCircle className="h-4 w-4 shrink-0" />
         <span>Lanjutkan Pesan via WhatsApp</span>

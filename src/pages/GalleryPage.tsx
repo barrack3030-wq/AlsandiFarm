@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { GalleryGrid } from '../components/GalleryGrid';
+import { WaveDivider } from '../components/WaveDivider';
 import {
   galleryCategories,
   galleryItems,
@@ -24,7 +25,7 @@ export function GalleryPage() {
 
   return (
     <>
-      <section className="bg-[#3B1B0D] text-[#FFFDF8]">
+      <section className="bg-forest-cta text-[#FAF8F5]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <Breadcrumbs
             tone="dark"
@@ -33,16 +34,17 @@ export function GalleryPage() {
           <h1 className="mt-5 font-display text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-tight">
             Galeri Peternakan
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F7E8C8]/80 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#EAE5DA]/80 sm:text-base">
             Klik foto untuk memperbesar tampilan dan gunakan tombol panah atau keyboard untuk
             berpindah antar dokumentasi.
           </p>
         </div>
+        <WaveDivider variant="heroToAlabaster" />
       </section>
 
-      <section className="bg-[#FFFDF8] py-12 sm:py-16">
+      <section className="bg-[#FAF8F5] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-6 border-b border-[#3B1B0D]/10" role="group" aria-label="Filter kategori galeri">
+          <div className="flex flex-wrap gap-6 border-b border-[#1B3B2B]/10" role="group" aria-label="Filter kategori galeri">
             {galleryCategories.map((category) => (
               <button
                 key={category}
@@ -51,8 +53,8 @@ export function GalleryPage() {
                 className={cn(
                   'border-b pb-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer',
                   selectedCategory === category
-                    ? 'border-[#3B1B0D] text-[#3B1B0D]'
-                    : 'border-transparent text-[#66584E] hover:text-[#3B1B0D]'
+                    ? 'border-[#1B3B2B] text-[#1B3B2B]'
+                    : 'border-transparent text-[#5B635E] hover:text-[#1B3B2B]'
                 )}
               >
                 {category}
@@ -64,10 +66,10 @@ export function GalleryPage() {
             <GalleryGrid items={visibleItems} columns="3" />
           </div>
 
-          <p className="mt-10 text-xs leading-relaxed text-[#66584E]">
+          <p className="mt-10 text-xs leading-relaxed text-[#5B635E]">
             Catatan: Foto pada galeri dapat diganti dengan dokumentasi asli AL SANDI FARM
             melalui file{' '}
-            <code className="bg-[#F7E8C8] px-1.5 py-0.5 text-[#3B1B0D]">
+            <code className="bg-[#EAE5DA] px-1.5 py-0.5 text-[#1B3B2B]">
               src/data/gallery.ts
             </code>
             .

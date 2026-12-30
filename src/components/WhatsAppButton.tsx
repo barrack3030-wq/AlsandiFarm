@@ -22,11 +22,11 @@ export function WhatsAppButton({
   const { openWhatsApp } = useWhatsApp();
 
   const variantClasses: Record<NonNullable<WhatsAppButtonProps['variant']>, string> = {
-    gold: 'rounded-full bg-[#F2A900] text-[#3B1B0D] hover:bg-[#D99500] font-bold px-6 py-2.5 min-h-[44px]',
-    brown: 'rounded-full bg-[#3B1B0D] text-[#FFFDF8] hover:bg-[#5A2E1A] font-semibold px-6 py-2.5 min-h-[44px]',
+    gold: 'bg-gold-gradient rounded-full text-[#12281D] font-bold px-6 py-2.5 min-h-[44px] shadow-sm hover:shadow-md',
+    brown: 'bg-forest-gradient rounded-full text-[#FAF8F5] hover:opacity-95 font-semibold px-6 py-2.5 min-h-[44px] shadow-sm',
     outline:
-      'rounded-full border border-[#3B1B0D]/30 bg-transparent text-[#3B1B0D] hover:border-[#3B1B0D] hover:bg-[#F7E8C8]/60 font-semibold px-5 py-2.5 min-h-[44px]',
-    link: 'text-[#3B1B0D] hover:text-[#B52A1D] font-semibold underline-offset-4 hover:underline p-0',
+      'rounded-full border border-[#1B3B2B]/30 bg-transparent text-[#1B3B2B] hover:border-[#1B3B2B] hover:bg-[#EAE5DA]/60 font-semibold px-5 py-2.5 min-h-[44px]',
+    link: 'text-[#1B3B2B] hover:text-[#8C6A12] font-semibold underline-offset-4 hover:underline p-0',
   };
 
   return (
@@ -53,9 +53,9 @@ export function FloatingWhatsAppButton() {
       type="button"
       onClick={() => openWhatsApp(undefined, 'Hubungi via WhatsApp')}
       aria-label="Hubungi AL SANDI FARM via WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2.5 rounded-full bg-[#3B1B0D] px-4 text-sm font-bold text-[#FFFDF8] shadow-lg ring-1 ring-[#F2A900]/45 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#5A2E1A] cursor-pointer sm:h-12 sm:px-5"
+      className="bg-forest-gradient fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2.5 rounded-full px-4 text-sm font-bold text-[#FAF8F5] shadow-lg ring-1 ring-[#C59B27]/55 transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer sm:h-12 sm:px-5"
     >
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F2A900] text-[#3B1B0D]">
+      <span className="bg-gold-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#12281D]">
         <MessageCircle className="h-4 w-4" />
       </span>
       <span className="hidden whitespace-nowrap sm:inline">WhatsApp</span>

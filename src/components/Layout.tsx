@@ -15,7 +15,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFDF8] text-[#29231F]">
+    <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#222624]">
       <Header />
       <main className="flex-1 overflow-x-clip">
         <PageTransition key={pathname}>{children}</PageTransition>

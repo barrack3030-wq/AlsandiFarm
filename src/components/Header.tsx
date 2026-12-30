@@ -47,10 +47,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b bg-[#3B1B0D] text-[#FFFDF8] transition-all duration-300',
+        'sticky top-0 z-40 border-b text-[#FAF8F5] transition-all duration-300',
         scrolled
-          ? 'border-[#F7E8C8]/15 bg-[#3B1B0D]/95 backdrop-blur-md'
-          : 'border-[#F7E8C8]/10 bg-[#3B1B0D]'
+          ? 'border-[#EAE5DA]/18 bg-forest-header shadow-lg shadow-[#12281D]/20 backdrop-blur-md'
+          : 'border-[#EAE5DA]/10 bg-forest-header'
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:h-[72px] sm:px-8">
@@ -60,7 +60,7 @@ export function Header() {
           aria-label="Beranda AL SANDI FARM"
           className="group flex shrink-0 items-center gap-3 whitespace-nowrap"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FFFDF8] p-0.5 ring-1 ring-[#F2A900]/50 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FAF8F5] p-0.5 ring-1 ring-[#C59B27]/50 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
             <img
               src={siteConfig.logoUrl}
               alt={siteConfig.logoAlt}
@@ -68,7 +68,7 @@ export function Header() {
               referrerPolicy="no-referrer"
             />
           </span>
-          <span className="font-display text-sm font-semibold tracking-wide text-[#FFFDF8] sm:text-[15px]">
+          <span className="font-display text-sm font-semibold tracking-wide text-[#FAF8F5] sm:text-[15px]">
             {siteConfig.brandName}
           </span>
         </Link>
@@ -90,8 +90,8 @@ export function Header() {
                   cn(
                     'relative py-1 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200',
                     isActive || isProductAlias
-                      ? 'text-[#FFFDF8]'
-                      : 'text-[#F7E8C8]/75 hover:text-[#FFFDF8]'
+                      ? 'text-[#FAF8F5]'
+                      : 'text-[#EAE5DA]/75 hover:text-[#FAF8F5]'
                   )
                 }
               >
@@ -103,7 +103,7 @@ export function Header() {
                         layoutId="header-active-underline"
                         transition={{ duration: 0.28, ease: FARM_EASE }}
                         aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-1 h-[1.5px] bg-[#F2A900]"
+                        className="absolute inset-x-0 -bottom-1 h-[1.5px] bg-[#C59B27]"
                       />
                     )}
                   </>
@@ -119,7 +119,7 @@ export function Header() {
             type="button"
             onClick={openCart}
             aria-label={`Buka keranjang belanja (${totalQuantity} item)`}
-            className="relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-[#F7E8C8] transition-colors hover:bg-[#FFFDF8]/10 hover:text-[#FFFDF8] cursor-pointer whitespace-nowrap shrink-0"
+            className="relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-[#EAE5DA] transition-colors hover:bg-[#FAF8F5]/10 hover:text-[#FAF8F5] cursor-pointer whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="h-4 w-4 shrink-0" />
             <motion.span
@@ -130,8 +130,8 @@ export function Header() {
               className={cn(
                 'inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full px-1 text-[11px] font-semibold tabular-nums',
                 totalQuantity > 0
-                  ? 'bg-[#F2A900] text-[#3B1B0D]'
-                  : 'bg-[#F7E8C8]/15 text-[#FFFDF8]'
+                  ? 'bg-[#C59B27] text-[#1B3B2B]'
+                  : 'bg-[#EAE5DA]/15 text-[#FAF8F5]'
               )}
             >
               {totalQuantity}
@@ -141,7 +141,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => openWhatsApp(undefined, 'Konsultasi AL SANDI FARM')}
-            className="hidden h-10 items-center justify-center gap-2 rounded-full bg-[#F2A900] px-5 text-[13px] font-semibold text-[#3B1B0D] transition-colors duration-200 hover:bg-[#D99500] whitespace-nowrap shrink-0 cursor-pointer lg:inline-flex"
+            className="bg-gold-gradient hidden h-10 items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold text-[#12281D] shadow-sm transition-all duration-200 hover:shadow-md whitespace-nowrap shrink-0 cursor-pointer lg:inline-flex"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span>WhatsApp</span>
@@ -153,7 +153,7 @@ export function Header() {
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FFFDF8] transition-colors hover:bg-[#FFFDF8]/10 lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10 lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -169,10 +169,10 @@ export function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: FARM_EASE }}
-            className="overflow-hidden border-t border-[#F7E8C8]/12 bg-[#3B1B0D] lg:hidden"
+            className="overflow-hidden border-t border-[#EAE5DA]/12 bg-[#1B3B2B] lg:hidden"
           >
             <div className="px-5 pb-6 pt-2">
-              <nav aria-label="Navigasi seluler" className="flex flex-col divide-y divide-[#F7E8C8]/10">
+              <nav aria-label="Navigasi seluler" className="flex flex-col divide-y divide-[#EAE5DA]/10">
                 {navLinks.map((item) => {
                   const isProductAlias =
                     item.to === '/produk' && location.pathname.startsWith('/kategori/');
@@ -185,8 +185,8 @@ export function Header() {
                         cn(
                           'flex min-h-[48px] items-center text-[15px] font-medium transition-colors',
                           isActive || isProductAlias
-                            ? 'text-[#F2A900]'
-                            : 'text-[#F7E8C8]/90 hover:text-[#FFFDF8]'
+                            ? 'text-[#C59B27]'
+                            : 'text-[#EAE5DA]/90 hover:text-[#FAF8F5]'
                         )
                       }
                     >
@@ -196,10 +196,10 @@ export function Header() {
                 })}
                 <Link
                   to="/keranjang"
-                  className="flex min-h-[48px] items-center justify-between text-[15px] font-medium text-[#F7E8C8]/90 hover:text-[#FFFDF8]"
+                  className="flex min-h-[48px] items-center justify-between text-[15px] font-medium text-[#EAE5DA]/90 hover:text-[#FAF8F5]"
                 >
                   <span>Keranjang Belanja</span>
-                  <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-[#F2A900] px-1.5 text-[11px] font-semibold tabular-nums text-[#3B1B0D]">
+                  <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-[#C59B27] px-1.5 text-[11px] font-semibold tabular-nums text-[#1B3B2B]">
                     {totalQuantity}
                   </span>
                 </Link>
@@ -211,7 +211,7 @@ export function Header() {
                     setMobileOpen(false);
                     openWhatsApp(undefined, 'Konsultasi AL SANDI FARM');
                   }}
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#F2A900] px-5 text-sm font-semibold text-[#3B1B0D] transition-colors hover:bg-[#D99500] cursor-pointer"
+                  className="bg-gold-gradient flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-[#12281D] transition-all cursor-pointer"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Hubungi via WhatsApp</span>

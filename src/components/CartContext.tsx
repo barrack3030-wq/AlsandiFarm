@@ -214,15 +214,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             transition={{ duration: 0.24, ease: FARM_EASE }}
             role="status"
             aria-live="polite"
-            className="fixed bottom-20 right-4 left-4 z-50 mx-auto flex max-w-sm items-center justify-between gap-3 border border-[#F2A900]/40 bg-[#3B1B0D] px-4 py-3 text-sm text-[#FFFDF8] shadow-xl sm:bottom-20 sm:left-auto sm:right-5 sm:mx-0"
+            className="fixed bottom-20 right-4 left-4 z-50 mx-auto flex max-w-sm items-center justify-between gap-3 border border-[#C59B27]/40 bg-[#1B3B2B] px-4 py-3 text-sm text-[#FAF8F5] shadow-xl sm:bottom-20 sm:left-auto sm:right-5 sm:mx-0"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F2A900] text-[#3B1B0D]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C59B27] text-[#1B3B2B]">
                 <Check className="h-4 w-4 stroke-[2.5]" />
               </span>
               <div className="min-w-0">
-                <p className="truncate font-semibold text-[#FFFDF8]">{toast.name}</p>
-                <p className="text-xs text-[#F7E8C8]/80">
+                <p className="truncate font-semibold text-[#FAF8F5]">{toast.name}</p>
+                <p className="text-xs text-[#EAE5DA]/80">
                   +{toast.quantity} ditambahkan ke keranjang
                 </p>
               </div>
@@ -234,7 +234,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                   setToast(null);
                   setIsOpen(true);
                 }}
-                className="inline-flex items-center gap-1 bg-[#F2A900] px-2.5 py-1.5 text-xs font-bold text-[#3B1B0D] transition-colors hover:bg-[#D99500] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 bg-[#C59B27] px-2.5 py-1.5 text-xs font-bold text-[#1B3B2B] transition-colors hover:bg-[#AD851D] cursor-pointer whitespace-nowrap"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span>Lihat</span>
@@ -243,7 +243,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setToast(null)}
                 aria-label="Tutup notifikasi"
-                className="p-1 text-[#F7E8C8]/70 hover:text-[#FFFDF8] cursor-pointer"
+                className="p-1 text-[#EAE5DA]/70 hover:text-[#FAF8F5] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

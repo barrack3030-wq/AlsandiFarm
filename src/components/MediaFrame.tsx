@@ -34,14 +34,14 @@ const iconMap = {
 } as const;
 
 const toneMap: Record<IllustrationKey, string> = {
-  poultry: 'from-[#3B1B0D] via-[#4D2514] to-[#2A1208] text-[#F7E8C8]',
-  eggs: 'from-[#F7E8C8] via-[#EFE0BC] to-[#E5D0A2] text-[#3B1B0D]',
-  chick: 'from-[#F7E8C8] via-[#F2E0B6] to-[#E6C577] text-[#3B1B0D]',
-  feed: 'from-[#4A2512] via-[#3B1B0D] to-[#2B140A] text-[#F2A900]',
-  coop: 'from-[#3B1B0D] via-[#532A17] to-[#2A1208] text-[#F7E8C8]',
-  incubator: 'from-[#2A1208] via-[#3B1B0D] to-[#592F17] text-[#F2A900]',
-  nutrition: 'from-[#F7E8C8] via-[#F4E3BE] to-[#EBD3A0] text-[#B52A1D]',
-  supplies: 'from-[#462110] via-[#3B1B0D] to-[#2B140A] text-[#F2A900]',
+  poultry: 'from-[#1B3B2B] via-[#254F3A] to-[#12281D] text-[#EAE5DA]',
+  eggs: 'from-[#EAE5DA] via-[#EAE5DA] to-[#DDD5C5] text-[#1B3B2B]',
+  chick: 'from-[#EAE5DA] via-[#EAE5DA] to-[#DDD5C5] text-[#1B3B2B]',
+  feed: 'from-[#254F3A] via-[#1B3B2B] to-[#12281D] text-[#C59B27]',
+  coop: 'from-[#1B3B2B] via-[#254F3A] to-[#12281D] text-[#EAE5DA]',
+  incubator: 'from-[#12281D] via-[#1B3B2B] to-[#254F3A] text-[#C59B27]',
+  nutrition: 'from-[#EAE5DA] via-[#EAE5DA] to-[#DDD5C5] text-[#8C6A12]',
+  supplies: 'from-[#254F3A] via-[#1B3B2B] to-[#12281D] text-[#C59B27]',
 };
 
 /**
@@ -91,7 +91,7 @@ export function MediaFrame({
   }
 
   return (
-    <div className={cn('relative overflow-hidden bg-[#F7E8C8]', className)}>
+    <div className={cn('relative overflow-hidden bg-[#EAE5DA]', className)}>
       <img
         src={src}
         alt={alt}

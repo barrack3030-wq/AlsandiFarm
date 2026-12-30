@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { WaveDivider } from '../components/WaveDivider';
 import { articles, getArticleCategories } from '../data/articles';
 import { cn, usePageSeo } from '../lib/utils';
 
@@ -31,7 +32,7 @@ export function ArticlesPage() {
 
   return (
     <>
-      <section className="bg-[#3B1B0D] text-[#FFFDF8]">
+      <section className="bg-forest-cta text-[#FAF8F5]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <Breadcrumbs
             tone="dark"
@@ -40,20 +41,21 @@ export function ArticlesPage() {
           <h1 className="mt-5 font-display text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-tight">
             Wawasan Peternakan
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F7E8C8]/80 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#EAE5DA]/80 sm:text-base">
             Informasi edukatif umum untuk membantu peternak memahami dasar-dasar pembibitan,
             pemeliharaan ayam kampung, dan pengelolaan pakan.
           </p>
         </div>
+        <WaveDivider variant="heroToAlabaster" />
       </section>
 
-      <section className="bg-[#FFFDF8] py-16 sm:py-24">
+      <section className="bg-[#FAF8F5] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 border-b border-[#3B1B0D]/12 pb-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-4 border-b border-[#1B3B2B]/12 pb-8 md:flex-row md:items-center md:justify-between">
             <div className="relative w-full md:max-w-md">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#66584E]"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B635E]"
               />
               <input
                 type="search"
@@ -61,14 +63,14 @@ export function ArticlesPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari artikel..."
                 aria-label="Cari artikel"
-                className="min-h-[46px] w-full rounded-full border border-[#3B1B0D]/20 bg-[#FFFDF8] pl-11 pr-10 text-sm text-[#29231F] placeholder:text-[#66584E]/70 focus:border-[#3B1B0D] focus:outline-none"
+                className="min-h-[46px] w-full rounded-full border border-[#1B3B2B]/20 bg-[#FAF8F5] pl-11 pr-10 text-sm text-[#222624] placeholder:text-[#5B635E]/70 focus:border-[#1B3B2B] focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Hapus pencarian"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#66584E] hover:text-[#3B1B0D]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5B635E] hover:text-[#1B3B2B]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -84,8 +86,8 @@ export function ArticlesPage() {
                   className={cn(
                     'min-h-[40px] rounded-full border px-5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer sm:text-sm',
                     selectedCategory === category
-                      ? 'border-[#3B1B0D] bg-[#3B1B0D] text-[#FFFDF8]'
-                      : 'border-[#3B1B0D]/18 bg-[#FBF3E2] text-[#3B1B0D] hover:border-[#3B1B0D]'
+                      ? 'border-[#1B3B2B] bg-[#1B3B2B] text-[#FAF8F5]'
+                      : 'border-[#1B3B2B]/18 bg-[#F3EFE7] text-[#1B3B2B] hover:border-[#1B3B2B]'
                   )}
                 >
                   {category}
@@ -101,11 +103,11 @@ export function ArticlesPage() {
               ))}
             </div>
           ) : (
-            <div className="mt-12 rounded-2xl border border-[#3B1B0D]/10 bg-[#FBF3E2] px-6 py-14 text-center">
-              <h2 className="font-display text-xl font-semibold text-[#3B1B0D]">
+            <div className="mt-12 rounded-2xl border border-[#1B3B2B]/10 bg-[#F3EFE7] px-6 py-14 text-center">
+              <h2 className="font-display text-xl font-semibold text-[#1B3B2B]">
                 Artikel tidak ditemukan
               </h2>
-              <p className="mt-2 text-sm text-[#66584E]">
+              <p className="mt-2 text-sm text-[#5B635E]">
                 Tidak ada artikel yang sesuai dengan pencarian Anda.
               </p>
               <button
@@ -114,7 +116,7 @@ export function ArticlesPage() {
                   setQuery('');
                   setSelectedCategory('Semua');
                 }}
-                className="mt-6 inline-flex h-11 items-center rounded-full bg-[#F2A900] px-7 text-sm font-semibold text-[#3B1B0D] hover:bg-[#D99500] cursor-pointer"
+                className="mt-6 inline-flex h-11 items-center rounded-full bg-[#C59B27] px-7 text-sm font-semibold text-[#1B3B2B] hover:bg-[#AD851D] cursor-pointer"
               >
                 Tampilkan Semua Artikel
               </button>

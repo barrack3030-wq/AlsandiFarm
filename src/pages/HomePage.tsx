@@ -11,6 +11,7 @@ import {
   StaggerItem,
 } from '../components/MotionPrimitives';
 import { ProductCard } from '../components/ProductCard';
+import { WaveDivider } from '../components/WaveDivider';
 import { useWhatsApp } from '../components/WhatsAppContext';
 import { brandAssets, siteConfig } from '../config/site';
 import { articles } from '../data/articles';
@@ -119,7 +120,7 @@ export function HomePage() {
   return (
     <>
       {/* 1. CINEMATIC EDITORIAL HERO */}
-      <section className="relative overflow-hidden bg-[#2A1208] text-[#FFFDF8]">
+      <section className="relative overflow-hidden bg-[#12281D] text-[#FAF8F5]">
         <AnimatePresence mode="wait">
           <motion.img
             key={currentSlide.id}
@@ -136,10 +137,10 @@ export function HomePage() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#2A1208]/88 via-[#2A1208]/58 to-[#2A1208]/25"
+          className="absolute inset-0 bg-gradient-to-r from-[#12281D]/88 via-[#12281D]/58 to-[#12281D]/25"
         />
 
-        <div className="relative mx-auto flex min-h-[76vh] max-w-7xl flex-col justify-between px-5 pb-12 pt-24 sm:px-8 lg:min-h-[84vh] lg:pb-14 lg:pt-32">
+        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-between px-5 pb-24 pt-24 sm:px-8 sm:pb-28 lg:min-h-[86vh] lg:pb-36 lg:pt-32">
           <div className="my-auto max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -149,28 +150,28 @@ export function HomePage() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.45, ease: FARM_EASE }}
               >
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#F2A900]">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#C59B27]">
                   {currentSlide.eyebrow}
                 </p>
 
-                <h1 className="mt-5 font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#FFFDF8]">
+                <h1 className="mt-5 font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#FAF8F5]">
                   {currentSlide.headline}
                 </h1>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#F7E8C8]/88 sm:text-[17px]">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#EAE5DA]/88 sm:text-[17px]">
                   {currentSlide.subheadline}
                 </p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-6">
                   <Link
                     to={currentSlide.ctaTo}
-                    className="inline-flex h-12 items-center justify-center rounded-full bg-[#F2A900] px-7 text-sm font-semibold text-[#3B1B0D] transition-colors duration-200 hover:bg-[#D99500] whitespace-nowrap"
+                    className="bg-gold-gradient inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold text-[#12281D] shadow-md transition-all duration-200 hover:shadow-lg whitespace-nowrap"
                   >
                     {currentSlide.ctaLabel}
                   </Link>
                   <Link
                     to={currentSlide.secondaryTo}
-                    className="group inline-flex items-center gap-2 border-b border-[#F7E8C8]/45 pb-1 text-sm font-medium text-[#FFFDF8] transition-colors hover:border-[#F2A900] hover:text-[#F2A900] whitespace-nowrap"
+                    className="group inline-flex items-center gap-2 border-b border-[#EAE5DA]/45 pb-1 text-sm font-medium text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
                   >
                     <span>{currentSlide.secondaryLabel}</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -181,7 +182,7 @@ export function HomePage() {
           </div>
 
           {/* Minimalist Slide Controls */}
-          <div className="mt-16 flex items-center justify-between border-t border-[#F7E8C8]/15 pt-6">
+          <div className="mt-16 flex items-center justify-between border-t border-[#EAE5DA]/15 pt-6">
             <div className="flex items-center gap-2.5">
               {heroSlides.map((slide, idx) => (
                 <button
@@ -195,8 +196,8 @@ export function HomePage() {
                     className={cn(
                       'block h-[2px] transition-all duration-300',
                       activeSlide === idx
-                        ? 'w-10 bg-[#F2A900]'
-                        : 'w-5 bg-[#F7E8C8]/35 hover:bg-[#F7E8C8]/70'
+                        ? 'w-10 bg-[#C59B27]'
+                        : 'w-5 bg-[#EAE5DA]/35 hover:bg-[#EAE5DA]/70'
                     )}
                   />
                 </button>
@@ -208,7 +209,7 @@ export function HomePage() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="Slide sebelumnya"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F7E8C8]/25 text-[#FFFDF8] transition-colors hover:border-[#F2A900] hover:text-[#F2A900] cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE5DA]/25 text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -216,26 +217,29 @@ export function HomePage() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Slide berikutnya"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F7E8C8]/25 text-[#FFFDF8] transition-colors hover:border-[#F2A900] hover:text-[#F2A900] cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE5DA]/25 text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
         </div>
+
+        {/* Smooth gradient wave from hero photo into warm alabaster */}
+        <WaveDivider variant="heroToAlabaster" className="absolute inset-x-0 bottom-0 z-10" />
       </section>
 
       {/* 2. EDITORIAL BRAND STATEMENT */}
-      <section className="bg-[#FFFDF8] py-20 sm:py-28 lg:py-32">
+      <section className="bg-alabaster-gradient py-20 sm:py-24 lg:py-28">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B52A1D]">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
               Tentang Kami
             </p>
-            <h2 className="mt-4 font-display text-[clamp(1.85rem,3.2vw,2.65rem)] font-semibold leading-[1.15] text-[#3B1B0D]">
+            <h2 className="text-forest-gradient mt-4 font-display text-[clamp(1.85rem,3.2vw,2.65rem)] font-semibold leading-[1.15]">
               Peternakan modern yang berfokus pada ketenangan, mutu, dan kejelasan.
             </h2>
-            <p className="mt-5 text-[15px] leading-relaxed text-[#66584E]">
+            <p className="mt-5 text-[15px] leading-relaxed text-[#5B635E]">
               AL SANDI FARM berlokasi di {siteConfig.location.full}. Kami hadir dengan pendekatan
               sederhana dan jujur: menghadirkan produk unggas pilihan serta pakan ternak dalam
               pelayanan yang rapi dan mudah diakses.
@@ -243,7 +247,7 @@ export function HomePage() {
             <div className="mt-8">
               <Link
                 to="/tentang-kami"
-                className="group inline-flex items-center gap-2 border-b border-[#3B1B0D]/35 pb-1 text-sm font-medium text-[#3B1B0D] transition-colors hover:border-[#B52A1D] hover:text-[#B52A1D]"
+                className="group inline-flex items-center gap-2 border-b border-[#1B3B2B]/35 pb-1 text-sm font-medium text-[#1B3B2B] transition-colors hover:border-[#8C6A12] hover:text-[#8C6A12]"
               >
                 <span>Profil Lengkap</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -252,7 +256,7 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-[#3B1B0D]/8 bg-[#FBF3E2]">
+            <div className="overflow-hidden rounded-2xl border border-[#1B3B2B]/8 bg-[#F3EFE7]">
               <img
                 src={brandAssets.ayamKampung}
                 alt="Ayam kampung dan bibit ayam KUB di AL SANDI FARM"
@@ -265,21 +269,23 @@ export function HomePage() {
         </div>
       </section>
 
+      <WaveDivider variant="alabasterToCream" />
+
       {/* 3. CATEGORIES — QUIET 4-COLUMN EDITORIAL STRIP */}
-      <section className="border-y border-[#3B1B0D]/8 bg-[#FBF3E2]/55 py-20 sm:py-24 lg:py-28">
+      <section className="bg-cream-gradient py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B52A1D]">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
                 Kategori Produk
               </p>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-[#3B1B0D]">
+              <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
                 Empat lini utama kami
               </h2>
             </div>
             <Link
               to="/produk"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#3B1B0D] transition-colors hover:text-[#B52A1D] whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1B3B2B] transition-colors hover:text-[#8C6A12] whitespace-nowrap"
             >
               <span>Semua Produk</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -299,15 +305,17 @@ export function HomePage() {
         </div>
       </section>
 
+      <WaveDivider variant="creamToAlabaster" />
+
       {/* 4. ONLINE STORE — 6 UNIQUE-PHOTO PRODUCTS */}
-      <section id="toko-online" className="bg-[#FFFDF8] py-20 sm:py-28 lg:py-32">
+      <section id="toko-online" className="bg-alabaster-gradient py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="flex flex-col items-start justify-between gap-6 border-b border-[#3B1B0D]/10 pb-6 lg:flex-row lg:items-end">
+          <Reveal className="flex flex-col items-start justify-between gap-6 border-b border-[#1B3B2B]/10 pb-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B52A1D]">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
                 Katalog &amp; Toko
               </p>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-[#3B1B0D]">
+              <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
                 Pilihan produk unggas &amp; pakan
               </h2>
             </div>
@@ -324,8 +332,8 @@ export function HomePage() {
                 className={cn(
                   'border-b pb-1.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer',
                   selectedCategory === 'all'
-                    ? 'border-[#3B1B0D] text-[#3B1B0D]'
-                    : 'border-transparent text-[#66584E] hover:text-[#3B1B0D]'
+                    ? 'border-[#1B3B2B] text-[#1B3B2B]'
+                    : 'border-transparent text-[#5B635E] hover:text-[#1B3B2B]'
                 )}
               >
                 Semua ({products.length})
@@ -338,8 +346,8 @@ export function HomePage() {
                   className={cn(
                     'border-b pb-1.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer',
                     selectedCategory === cat.slug
-                      ? 'border-[#3B1B0D] text-[#3B1B0D]'
-                      : 'border-transparent text-[#66584E] hover:text-[#3B1B0D]'
+                      ? 'border-[#1B3B2B] text-[#1B3B2B]'
+                      : 'border-transparent text-[#5B635E] hover:text-[#1B3B2B]'
                   )}
                 >
                   {cat.name}
@@ -362,7 +370,7 @@ export function HomePage() {
             ))}
           </div>
 
-          <p className="mt-12 border-t border-[#3B1B0D]/10 pt-5 text-xs leading-relaxed text-[#66584E]">
+          <p className="mt-12 border-t border-[#1B3B2B]/10 pt-5 text-xs leading-relaxed text-[#5B635E]">
             Catatan: Harga bertanda &ldquo;Harga contoh&rdquo; adalah data demonstrasi untuk
             menguji fitur kuantitas nomor dan keranjang. Harga resmi serta ketersediaan dikonfirmasi
             melalui WhatsApp.
@@ -370,14 +378,16 @@ export function HomePage() {
         </div>
       </section>
 
+      <WaveDivider variant="alabasterToCream" />
+
       {/* 5. STANDARDS — MINIMAL 4-COLUMN HAIRLINE GRID */}
-      <section className="border-y border-[#3B1B0D]/8 bg-[#F7E8C8]/45 py-20 sm:py-24 lg:py-28">
+      <section className="bg-cream-gradient py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B52A1D]">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
               Prinsip Kerja
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-[#3B1B0D]">
+            <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
               Mengapa pelanggan memilih AL SANDI FARM
             </h2>
           </Reveal>
@@ -389,15 +399,15 @@ export function HomePage() {
             {standards.map((item) => (
               <StaggerItem
                 key={item.number}
-                className="border-t border-[#3B1B0D]/20 pt-6"
+                className="border-t border-[#1B3B2B]/20 pt-6"
               >
-                <span className="font-display text-xs font-semibold tabular-nums text-[#B52A1D]">
+                <span className="font-display text-xs font-semibold tabular-nums text-[#8C6A12]">
                   {item.number}
                 </span>
-                <h3 className="mt-4 font-display text-base font-semibold leading-snug text-[#3B1B0D]">
+                <h3 className="mt-4 font-display text-base font-semibold leading-snug text-[#1B3B2B]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#66584E]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5B635E]">
                   {item.description}
                 </p>
               </StaggerItem>
@@ -406,21 +416,23 @@ export function HomePage() {
         </div>
       </section>
 
+      <WaveDivider variant="creamToAlabaster" />
+
       {/* 6. EDITORIAL JOURNAL — 2-COLUMN CALM GRID */}
-      <section className="bg-[#FFFDF8] py-20 sm:py-28 lg:py-32">
+      <section className="bg-[#FAF8F5] py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B52A1D]">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
                 Jurnal &amp; Edukasi
               </p>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight text-[#3B1B0D]">
+              <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
                 Wawasan peternakan
               </h2>
             </div>
             <Link
               to="/artikel"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#3B1B0D] transition-colors hover:text-[#B52A1D] whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1B3B2B] transition-colors hover:text-[#8C6A12] whitespace-nowrap"
             >
               <span>Semua Artikel</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -441,17 +453,17 @@ export function HomePage() {
       </section>
 
       {/* 7. QUIET CORPORATE CTA */}
-      <section className="bg-[#FFFDF8] pb-20 sm:pb-28">
+      <section className="bg-[#FAF8F5] pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-[#3B1B0D] px-8 py-14 text-[#FFFDF8] sm:px-14 sm:py-16 lg:flex-row lg:items-center">
+          <Reveal className="bg-forest-cta flex flex-col items-start justify-between gap-8 rounded-3xl px-8 py-14 text-[#FAF8F5] shadow-xl shadow-[#12281D]/15 sm:px-14 sm:py-16 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#F2A900]">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#C59B27]">
                 {siteConfig.location.short}
               </p>
-              <h2 className="mt-3 font-display text-[clamp(1.7rem,3vw,2.4rem)] font-semibold leading-[1.15] text-[#FFFDF8]">
+              <h2 className="mt-3 font-display text-[clamp(1.7rem,3vw,2.4rem)] font-semibold leading-[1.15] text-[#FAF8F5]">
                 Butuh informasi produk atau ketersediaan stok hari ini?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#F7E8C8]/75 sm:text-[15px]">
+              <p className="mt-3 text-sm leading-relaxed text-[#EAE5DA]/80 sm:text-[15px]">
                 Tim kami siap melayani pertanyaan dan pemesanan langsung melalui WhatsApp.
               </p>
             </div>
@@ -460,14 +472,14 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(undefined, 'Konsultasi AL SANDI FARM')}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#F2A900] px-7 text-sm font-semibold text-[#3B1B0D] transition-colors hover:bg-[#D99500] whitespace-nowrap cursor-pointer"
+                className="bg-gold-gradient inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold text-[#12281D] shadow-md transition-all hover:shadow-lg whitespace-nowrap cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Hubungi via WhatsApp</span>
               </button>
               <Link
                 to="/produk"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#F7E8C8]/30 px-7 text-sm font-medium text-[#FFFDF8] transition-colors hover:border-[#F2A900] hover:text-[#F2A900] whitespace-nowrap"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#EAE5DA]/30 px-7 text-sm font-medium text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
               >
                 Buka Katalog
               </Link>

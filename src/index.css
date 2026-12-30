@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-farm-brown: #3B1B0D;
-  --color-farm-brown-deep: #2A1208;
-  --color-farm-brown-soft: #5A2E1A;
-  --color-farm-gold: #F2A900;
-  --color-farm-gold-hover: #D99500;
-  --color-farm-red: #B52A1D;
-  --color-farm-cream: #F7E8C8;
-  --color-farm-cream-soft: #FBF3E2;
-  --color-farm-ivory: #FFFDF8;
-  --color-farm-charcoal: #29231F;
-  --color-farm-muted: #66584E;
+  --color-farm-brown: #1B3B2B;
+  --color-farm-brown-deep: #12281D;
+  --color-farm-brown-soft: #254F3A;
+  --color-farm-gold: #C59B27;
+  --color-farm-gold-hover: #AD851D;
+  --color-farm-red: #8C6A12;
+  --color-farm-cream: #EAE5DA;
+  --color-farm-cream-soft: #F3EFE7;
+  --color-farm-ivory: #FAF8F5;
+  --color-farm-charcoal: #222624;
+  --color-farm-muted: #5B635E;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -67,5 +67,44 @@
 .animate-farm-fade {
   animation: farmFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Organic Luxury Gradients */
+.bg-forest-gradient {
+  background-image: linear-gradient(135deg, #12281D 0%, #1B3B2B 52%, #254F3A 100%);
+}
+
+.bg-forest-cta {
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(197, 155, 39, 0.24) 0%, transparent 46%),
+    linear-gradient(135deg, #12281D 0%, #1B3B2B 56%, #254F3A 100%);
+}
+
+.bg-forest-header {
+  background-image: linear-gradient(90deg, #12281D 0%, #1B3B2B 50%, #234936 100%);
+}
+
+.bg-gold-gradient {
+  background-image: linear-gradient(135deg, #D9B13B 0%, #C59B27 52%, #AD851D 100%);
+}
+
+.bg-gold-gradient:hover {
+  background-image: linear-gradient(135deg, #C59B27 0%, #AD851D 100%);
+}
+
+.bg-alabaster-gradient {
+  background-image: linear-gradient(180deg, #FAF8F5 0%, #F3EFE7 100%);
+}
+
+.bg-cream-gradient {
+  background-image: linear-gradient(135deg, #F3EFE7 0%, #EAE5DA 60%, #E3DDD0 100%);
+}
+
+.text-forest-gradient {
+  background-image: linear-gradient(120deg, #12281D 0%, #1B3B2B 55%, #2E6147 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 
 

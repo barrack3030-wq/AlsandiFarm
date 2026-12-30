@@ -50,7 +50,7 @@ export function CartDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={closeCart}
-            className="fixed inset-0 bg-[#2A1208]/70"
+            className="fixed inset-0 bg-[#12281D]/70"
           />
 
           {/* Slide-over drawer */}
@@ -59,17 +59,17 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.34, ease: FARM_EASE }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FFFDF8] text-[#29231F] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF8F5] text-[#222624] shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#3B1B0D]/12 bg-[#3B1B0D] px-5 py-4 text-[#FFFDF8]">
+            <div className="flex items-center justify-between border-b border-[#1B3B2B]/12 bg-[#1B3B2B] px-5 py-4 text-[#FAF8F5]">
               <div className="flex items-center gap-3">
-                <ShoppingBag className="h-5 w-5 text-[#F2A900]" />
+                <ShoppingBag className="h-5 w-5 text-[#C59B27]" />
                 <div>
                   <h2 className="font-display text-base font-bold leading-tight">
                     Keranjang Belanja
                   </h2>
-                  <p className="text-xs text-[#F7E8C8]/75 tabular-nums">
+                  <p className="text-xs text-[#EAE5DA]/75 tabular-nums">
                     {totalQuantity} item dipilih
                   </p>
                 </div>
@@ -78,7 +78,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Tutup keranjang"
-                className="flex h-10 w-10 items-center justify-center border border-[#F7E8C8]/25 text-[#FFFDF8] transition-colors hover:border-[#F2A900] hover:text-[#F2A900] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center border border-[#EAE5DA]/25 text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -88,27 +88,27 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-5 py-5">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F7E8C8] text-[#3B1B0D]">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#EAE5DA] text-[#1B3B2B]">
                     <ShoppingBag className="h-7 w-7 stroke-[1.6]" />
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-bold text-[#3B1B0D]">
+                  <h3 className="mt-5 font-display text-lg font-bold text-[#1B3B2B]">
                     Keranjang Anda masih kosong
                   </h3>
-                  <p className="mt-2 max-w-xs text-sm text-[#66584E]">
+                  <p className="mt-2 max-w-xs text-sm text-[#5B635E]">
                     Jelajahi katalog AL SANDI FARM untuk memilih Telur Ayam Kampung, Telur Ayam
                     Horn, Daging Ayam Kampung, DOC/Bibit Ayam KUB, atau Pakan Ternak.
                   </p>
                   <Link
                     to="/produk"
                     onClick={closeCart}
-                    className="mt-6 inline-flex min-h-[44px] items-center gap-2 bg-[#F2A900] px-6 py-2.5 text-sm font-bold text-[#3B1B0D] transition-colors hover:bg-[#D99500]"
+                    className="mt-6 inline-flex min-h-[44px] items-center gap-2 bg-[#C59B27] px-6 py-2.5 text-sm font-bold text-[#1B3B2B] transition-colors hover:bg-[#AD851D]"
                   >
                     <span>Mulai Belanja</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#3B1B0D]/12">
+                <ul className="divide-y divide-[#1B3B2B]/12">
                   <AnimatePresence initial={false}>
                     {items.map(({ product, quantity, lineTotal }) => (
                       <motion.li
@@ -123,7 +123,7 @@ export function CartDrawer() {
                         <Link
                           to={`/produk/${product.slug}`}
                           onClick={closeCart}
-                          className="h-20 w-20 shrink-0 overflow-hidden border border-[#3B1B0D]/12 bg-[#F7E8C8]"
+                          className="h-20 w-20 shrink-0 overflow-hidden border border-[#1B3B2B]/12 bg-[#EAE5DA]"
                         >
                           <MediaFrame
                             src={product.image}
@@ -139,7 +139,7 @@ export function CartDrawer() {
                             <Link
                               to={`/produk/${product.slug}`}
                               onClick={closeCart}
-                              className="truncate font-display text-sm font-bold text-[#3B1B0D] hover:text-[#B52A1D]"
+                              className="truncate font-display text-sm font-bold text-[#1B3B2B] hover:text-[#8C6A12]"
                             >
                               {product.name}
                             </Link>
@@ -147,13 +147,13 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => removeItem(product.slug)}
                               aria-label={`Hapus ${product.name}`}
-                              className="shrink-0 p-1 text-[#66584E] transition-colors hover:text-[#B52A1D] cursor-pointer"
+                              className="shrink-0 p-1 text-[#5B635E] transition-colors hover:text-[#8C6A12] cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
 
-                          <p className="mt-0.5 text-xs text-[#66584E] tabular-nums">
+                          <p className="mt-0.5 text-xs text-[#5B635E] tabular-nums">
                             {product.price !== null
                               ? `${formatRupiah(product.price)} / ${product.unitLabel}${
                                   product.isDemoPrice ? ' · Contoh' : ''
@@ -162,12 +162,12 @@ export function CartDrawer() {
                           </p>
 
                           <div className="mt-3 flex items-center justify-between gap-2">
-                            <div className="inline-flex items-center border border-[#3B1B0D]/20 bg-[#FBF3E2]">
+                            <div className="inline-flex items-center border border-[#1B3B2B]/20 bg-[#F3EFE7]">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(product.slug, quantity - 1)}
                                 aria-label={`Kurangi jumlah ${product.name}`}
-                                className="flex h-8 w-8 items-center justify-center text-[#3B1B0D] transition-colors hover:bg-[#F7E8C8] cursor-pointer"
+                                className="flex h-8 w-8 items-center justify-center text-[#1B3B2B] transition-colors hover:bg-[#EAE5DA] cursor-pointer"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
@@ -183,19 +183,19 @@ export function CartDrawer() {
                                   }
                                 }}
                                 aria-label={`Kuantitas ${product.name}`}
-                                className="h-8 w-12 bg-transparent text-center text-xs font-semibold tabular-nums text-[#3B1B0D] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                className="h-8 w-12 bg-transparent text-center text-xs font-semibold tabular-nums text-[#1B3B2B] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                               />
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(product.slug, quantity + 1)}
                                 aria-label={`Tambah jumlah ${product.name}`}
-                                className="flex h-8 w-8 items-center justify-center text-[#3B1B0D] transition-colors hover:bg-[#F7E8C8] cursor-pointer"
+                                className="flex h-8 w-8 items-center justify-center text-[#1B3B2B] transition-colors hover:bg-[#EAE5DA] cursor-pointer"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
                             </div>
 
-                            <span className="text-sm font-bold tabular-nums text-[#3B1B0D]">
+                            <span className="text-sm font-bold tabular-nums text-[#1B3B2B]">
                               {lineTotal !== null ? formatRupiah(lineTotal) : 'Konfirmasi'}
                             </span>
                           </div>
@@ -209,22 +209,22 @@ export function CartDrawer() {
 
             {/* Footer summary */}
             {items.length > 0 && (
-              <div className="border-t border-[#3B1B0D]/12 bg-[#FBF3E2] px-5 py-5">
+              <div className="border-t border-[#1B3B2B]/12 bg-[#F3EFE7] px-5 py-5">
                 <div className="space-y-2 text-sm">
-                  <div className="flex items-center justify-between text-[#66584E]">
+                  <div className="flex items-center justify-between text-[#5B635E]">
                     <span>Total Kuantitas</span>
-                    <span className="font-semibold tabular-nums text-[#3B1B0D]">
+                    <span className="font-semibold tabular-nums text-[#1B3B2B]">
                       {totalQuantity} item
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#3B1B0D]">Estimasi Subtotal</span>
-                    <span className="font-display text-lg font-semibold tabular-nums text-[#3B1B0D]">
+                    <span className="font-bold text-[#1B3B2B]">Estimasi Subtotal</span>
+                    <span className="font-display text-lg font-semibold tabular-nums text-[#1B3B2B]">
                       {pricedSubtotal > 0 ? formatRupiah(pricedSubtotal) : 'Konfirmasi'}
                     </span>
                   </div>
                   {(hasUnpricedItems || hasDemoPrices) && (
-                    <p className="text-xs leading-relaxed text-[#66584E]">
+                    <p className="text-xs leading-relaxed text-[#5B635E]">
                       {hasDemoPrices && 'Termasuk harga contoh sementara. '}
                       {hasUnpricedItems &&
                         `${unpricedCount} jenis produk memerlukan konfirmasi harga via WhatsApp.`}
@@ -236,7 +236,7 @@ export function CartDrawer() {
                   <Link
                     to="/checkout"
                     onClick={closeCart}
-                    className="flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#F2A900] px-5 py-2.5 text-sm font-bold text-[#3B1B0D] transition-colors hover:bg-[#D99500]"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C59B27] px-5 py-2.5 text-sm font-bold text-[#1B3B2B] transition-colors hover:bg-[#AD851D]"
                   >
                     <span>Lanjut ke Checkout</span>
                     <ArrowRight className="h-4 w-4" />
@@ -245,14 +245,14 @@ export function CartDrawer() {
                     <button
                       type="button"
                       onClick={closeCart}
-                      className="flex min-h-[40px] items-center justify-center border border-[#3B1B0D]/25 px-3 py-2 text-xs font-semibold text-[#3B1B0D] transition-colors hover:bg-[#F7E8C8] cursor-pointer"
+                      className="flex min-h-[40px] items-center justify-center border border-[#1B3B2B]/25 px-3 py-2 text-xs font-semibold text-[#1B3B2B] transition-colors hover:bg-[#EAE5DA] cursor-pointer"
                     >
                       Lanjut Belanja
                     </button>
                     <Link
                       to="/keranjang"
                       onClick={closeCart}
-                      className="flex min-h-[40px] items-center justify-center border border-[#3B1B0D]/25 px-3 py-2 text-xs font-semibold text-[#3B1B0D] transition-colors hover:bg-[#F7E8C8]"
+                      className="flex min-h-[40px] items-center justify-center border border-[#1B3B2B]/25 px-3 py-2 text-xs font-semibold text-[#1B3B2B] transition-colors hover:bg-[#EAE5DA]"
                     >
                       Lihat Keranjang
                     </Link>

@@ -29,8 +29,8 @@ export function Breadcrumbs({ items, tone = 'light', className }: BreadcrumbsPro
                   className={cn(
                     'transition-colors hover:underline underline-offset-4',
                     isDark
-                      ? 'text-[#F7E8C8]/80 hover:text-[#F2A900]'
-                      : 'text-[#66584E] hover:text-[#3B1B0D]'
+                      ? 'text-[#EAE5DA]/80 hover:text-[#C59B27]'
+                      : 'text-[#5B635E] hover:text-[#1B3B2B]'
                   )}
                 >
                   {item.label}
@@ -40,7 +40,7 @@ export function Breadcrumbs({ items, tone = 'light', className }: BreadcrumbsPro
                   aria-current={isLast ? 'page' : undefined}
                   className={cn(
                     'font-medium',
-                    isDark ? 'text-[#FFFDF8]' : 'text-[#3B1B0D]'
+                    isDark ? 'text-[#FAF8F5]' : 'text-[#1B3B2B]'
                   )}
                 >
                   {item.label}
@@ -49,7 +49,7 @@ export function Breadcrumbs({ items, tone = 'light', className }: BreadcrumbsPro
               {!isLast && (
                 <ChevronRight
                   aria-hidden="true"
-                  className={cn('h-3.5 w-3.5 shrink-0', isDark ? 'text-[#F7E8C8]/45' : 'text-[#66584E]/60')}
+                  className={cn('h-3.5 w-3.5 shrink-0', isDark ? 'text-[#EAE5DA]/45' : 'text-[#5B635E]/60')}
                 />
               )}
             </li>
