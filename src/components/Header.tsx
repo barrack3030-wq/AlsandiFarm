@@ -20,6 +20,7 @@ const navLinks = [
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollingDown, setScrollingDown] = useState(false);
   const location = useLocation();
   const { totalQuantity, openCart, badgePulseKey } = useCart();
   const { openWhatsApp } = useWhatsApp();
@@ -29,7 +30,15 @@ export function Header() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+      // Abaikan getaran kecil agar menu tidak berkedip
+      if (y <= 16) setScrollingDown(false);
+      else if (Math.abs(y - lastY) > 4) setScrollingDown(y > lastY);
+      lastY = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -47,8 +56,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b border-[#1B3B2B]/10 bg-white text-[#1B3B2B] transition-shadow duration-300',
-        scrolled && 'shadow-lg shadow-[#12281D]/10'
+        'sticky top-0 z-40 border-b text-[#1B3B2B] transition-all duration-300',
+        !scrolled || mobileOpen
+          ? 'border-[#1B3B2B]/10 bg-white'
+          : 'border-transparent bg-white/60 backdrop-blur-md'
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-[76px] sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
@@ -66,7 +77,10 @@ export function Header() {
         </Link>
 
         {/* Minimal Desktop Navigation */}
-        <nav aria-label="Navigasi utama" className="bg-forest-header hidden h-full items-center gap-5 rounded-b-3xl px-7 shadow-md shadow-[#12281D]/20 lg:flex xl:gap-8 xl:px-10">
+        <nav aria-label="Navigasi utama" className={cn(
+            'bg-forest-header hidden h-full items-center gap-5 rounded-b-3xl px-7 shadow-md shadow-[#12281D]/20 transition-all duration-300 lg:flex xl:gap-8 xl:px-10',
+            scrollingDown && 'invisible -translate-y-full opacity-0'
+          )}>
           {navLinks.map((item) => {
             const isProductAlias =
               item.to === '/produk' &&
