@@ -53,9 +53,9 @@ export function FloatingWhatsAppButton() {
       type="button"
       onClick={() => openWhatsApp(undefined, 'Hubungi via WhatsApp')}
       aria-label="Hubungi AL SANDI FARM via WhatsApp"
-      className="bg-forest-gradient fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2.5 rounded-full px-4 text-sm font-bold text-[#FAF8F5] shadow-lg ring-1 ring-[#C59B27]/55 transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer sm:h-12 sm:px-5"
+      className="bg-[#2E7D32] fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2.5 rounded-full px-4 text-sm font-bold text-[#FAF8F5] shadow-lg ring-1 ring-white/40 transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer sm:h-12 sm:px-5"
     >
-      <span className="bg-gold-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#12281D]">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#2E7D32]">
         <MessageCircle className="h-4 w-4" />
       </span>
       <span className="hidden whitespace-nowrap sm:inline">WhatsApp</span>

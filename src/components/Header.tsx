@@ -47,28 +47,26 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b text-[#FAF8F5] transition-all duration-300',
-        scrolled
-          ? 'border-[#EAE5DA]/18 bg-forest-header shadow-lg shadow-[#12281D]/20 backdrop-blur-md'
-          : 'border-[#EAE5DA]/10 bg-forest-header'
+        'sticky top-0 z-40 border-b border-[#1B3B2B]/10 bg-white text-[#1B3B2B] transition-shadow duration-300',
+        scrolled && 'shadow-lg shadow-[#12281D]/10'
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:h-[72px] sm:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-[76px] sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {/* Official Brand Logo */}
         <Link
           to="/"
           aria-label="Beranda AL SANDI FARM"
-          className="group flex shrink-0 items-center gap-3 whitespace-nowrap"
+          className="group flex shrink-0 items-center justify-self-start"
         >
           <img
             src={siteConfig.logoHorizontalUrl}
             alt={siteConfig.logoAlt}
-            className="h-11 w-auto rounded-lg transition-transform duration-300 group-hover:scale-105 sm:h-12"
+            className="h-11 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-12"
           />
         </Link>
 
         {/* Minimal Desktop Navigation */}
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Navigasi utama" className="bg-forest-header hidden h-full items-center gap-5 rounded-b-3xl px-7 shadow-md shadow-[#12281D]/20 lg:flex xl:gap-8 xl:px-10">
           {navLinks.map((item) => {
             const isProductAlias =
               item.to === '/produk' &&
@@ -108,14 +106,14 @@ export function Header() {
         </nav>
 
         {/* Minimal Actions: Cart + WhatsApp CTA */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 justify-self-end sm:gap-3">
           <button
             type="button"
             onClick={openCart}
             aria-label={`Buka keranjang belanja (${totalQuantity} item)`}
-            className="relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-[#EAE5DA] transition-colors hover:bg-[#FAF8F5]/10 hover:text-[#FAF8F5] cursor-pointer whitespace-nowrap shrink-0"
+            className="relative inline-flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium text-[#2E7D32] transition-colors hover:bg-[#2E7D32]/10 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <ShoppingBag className="h-4 w-4 shrink-0" />
+            <ShoppingBag className="h-5 w-5 shrink-0" />
             <motion.span
               key={badgePulseKey}
               initial={badgePulseKey > 0 ? { scale: 1.35 } : false}
@@ -125,7 +123,7 @@ export function Header() {
                 'inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full px-1 text-[11px] font-semibold tabular-nums',
                 totalQuantity > 0
                   ? 'bg-[#C59B27] text-[#1B3B2B]'
-                  : 'bg-[#EAE5DA]/15 text-[#FAF8F5]'
+                  : 'bg-[#2E7D32] text-white'
               )}
             >
               {totalQuantity}
@@ -135,7 +133,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => openWhatsApp(undefined, 'Konsultasi AL SANDI FARM')}
-            className="bg-gold-gradient hidden h-10 items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold text-[#12281D] shadow-sm transition-all duration-200 hover:shadow-md whitespace-nowrap shrink-0 cursor-pointer lg:inline-flex"
+            className="bg-[#2E7D32] hover:bg-[#256628] hidden h-10 items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md whitespace-nowrap shrink-0 cursor-pointer lg:inline-flex"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span>WhatsApp</span>
@@ -147,7 +145,7 @@ export function Header() {
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FAF8F5] transition-colors hover:bg-[#FAF8F5]/10 lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/10 lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -205,7 +203,7 @@ export function Header() {
                     setMobileOpen(false);
                     openWhatsApp(undefined, 'Konsultasi AL SANDI FARM');
                   }}
-                  className="bg-gold-gradient flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-[#12281D] transition-all cursor-pointer"
+                  className="bg-[#2E7D32] flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition-all cursor-pointer"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Hubungi via WhatsApp</span>

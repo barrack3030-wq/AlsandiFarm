@@ -23,6 +23,7 @@ export const siteConfig = {
    */
   logoUrl: asset + 'logo_mark.png',
   logoHorizontalUrl: asset + 'logo_horizontal.png',
+  logoWhiteUrl: asset + 'logo_horizontal_white.png',
   logoAlt: 'Logo resmi AL SANDI FARM — Fresh Poultry & Egg',
 
   /**

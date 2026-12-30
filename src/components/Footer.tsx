@@ -29,24 +29,12 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link to="/" className="inline-flex items-center gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FAF8F5] p-0.5 ring-1 ring-[#C59B27]/45">
-                <img
-                  src={siteConfig.logoUrl}
-                  alt={siteConfig.logoAlt}
-                  className="h-full w-full object-contain"
-                  referrerPolicy="no-referrer"
-                />
-              </span>
-              <div>
-                <p className="font-display text-base font-semibold tracking-wide text-[#FAF8F5]">
-                  {siteConfig.brandName}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium tracking-wider text-[#C59B27]">
-                  {siteConfig.tagline}
-                </p>
-              </div>
+            <Link to="/" aria-label="Beranda AL SANDI FARM" className="inline-block">
+              <img src={siteConfig.logoWhiteUrl} alt={siteConfig.logoAlt} className="h-14 w-auto" />
             </Link>
+            <p className="mt-4 text-[11px] font-medium tracking-wider text-[#C59B27]">
+              {siteConfig.tagline}
+            </p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#EAE5DA]/75">
               {siteConfig.description}
             </p>
