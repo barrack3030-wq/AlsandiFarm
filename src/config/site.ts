@@ -9,7 +9,7 @@ const asset = import.meta.env.BASE_URL + 'src/assets/images/';
 
 export const siteConfig = {
   brandName: 'AL SANDI FARM',
-  tagline: 'ONLY THE BEST FOR YOUR FARM.',
+  tagline: 'QUALITY IN EVERY PRODUCT, TRUST IN EVERY PARTNERSHIP.',
   logoCaption: 'FRESH POULTRY MEAT & EGG',
   description:
     'AL SANDI FARM menyediakan Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak di Toili, Kabupaten Banggai, Sulawesi Tengah.',
@@ -94,12 +94,12 @@ export const brandAssets = {
 } as const;
 
 export const isWhatsAppConfigured = (): boolean => {
-  const cleaned = siteConfig.contact.whatsappNumber.replace(/\D/g, '');
+  const cleaned = siteConfig.contact.whatsappNumber.replace(/\\D/g, '');
   return cleaned.length >= 10 && !siteConfig.contact.whatsappNumber.includes('REPLACE');
 };
 
 export const buildWhatsAppUrl = (message: string): string => {
-  const cleaned = siteConfig.contact.whatsappNumber.replace(/\D/g, '');
+  const cleaned = siteConfig.contact.whatsappNumber.replace(/\\D/g, '');
   return `https://wa.me/${cleaned}?text=${encodeURIComponent(message)}`;
 };
 
