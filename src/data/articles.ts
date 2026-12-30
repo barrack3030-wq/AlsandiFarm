@@ -25,6 +25,49 @@ export interface Article {
  */
 export const articles: Article[] = [
   {
+    slug: 'peternakan-ayam-kub-di-toili-banggai',
+    title: 'Peternakan Ayam KUB di Toili, Banggai: Mengenal AL SANDI FARM',
+    category: 'Profil Peternakan',
+    publishedAt: '2026-12-31',
+    readingTime: '3 menit baca',
+    excerpt:
+      'Melihat dari dekat peternakan ayam AL SANDI FARM di Mansahang, Toili, Kabupaten Banggai: dari mesin tetas, kotak DOC, sampai kandang pembesaran.',
+    image: brandAssets.kandangPembesaran,
+    imageAlt: 'Kandang pembesaran ayam AL SANDI FARM',
+    imagePosition: 'object-[center_70%]',
+    sections: [
+      {
+        heading: 'Peternakan ayam di Mansahang, Toili',
+        paragraphs: [
+          'AL SANDI FARM berada di Mansahang, Kecamatan Toili, Kabupaten Banggai, Sulawesi Tengah. Salah satu fokus kami adalah ayam KUB (Kampung Unggul Balitbangtan), ayam kampung unggul hasil seleksi lembaga penelitian Kementerian Pertanian.',
+        ],
+      },
+      {
+        heading: 'Dari telur sampai ayam muda',
+        paragraphs: ['Beberapa bagian kegiatan di peternakan kami:'],
+        bullets: [
+          'Mesin tetas dengan pengatur suhu untuk menetaskan telur.',
+          'Kotak brooder berlampu penghangat untuk anak ayam.',
+          'Kandang pembesaran berdinding jaring dengan tempat pakan dan minum.',
+          'Kandang baterai dari kayu.',
+        ],
+      },
+      {
+        heading: 'Terus belajar',
+        paragraphs: [
+          'Pemilik AL SANDI FARM mengikuti Sosialisasi dan Bimbingan Teknis Budidaya Ternak Ayam KUB, program kerja sama JOB Pertamina Medco E&P Tomori Sulawesi dengan Dinas Peternakan dan Kesehatan Hewan Kabupaten Banggai.',
+        ],
+      },
+      {
+        heading: 'Produk dan cara memesan',
+        paragraphs: [
+          'Kami menyediakan DOC dan bibit ayam KUB, telur ayam kampung dan horn, daging ayam kampung, serta pakan ternak. Stok berubah dari waktu ke waktu, jadi tanyakan ketersediaannya lebih dulu.',
+          'Pesanan dapat datang dari Toili, Luwuk, Palu, maupun daerah lain di Sulawesi Tengah. Hubungi kami lewat WhatsApp +62 852-5629-3180 dan sebutkan produk, jumlah, serta alamat Anda.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'cara-memesan-dan-merawat-doc-ayam-kub',
     title: 'Cara Memesan dan Merawat DOC Ayam KUB yang Baru Tiba',
     category: 'Pembibitan',
