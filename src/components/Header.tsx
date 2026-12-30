@@ -60,17 +60,11 @@ export function Header() {
           aria-label="Beranda AL SANDI FARM"
           className="group flex shrink-0 items-center gap-3 whitespace-nowrap"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FAF8F5] p-0.5 ring-1 ring-[#C59B27]/50 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
-            <img
-              src={siteConfig.logoUrl}
-              alt={siteConfig.logoAlt}
-              className="h-full w-full object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </span>
-          <span className="font-display text-sm font-semibold tracking-wide text-[#FAF8F5] sm:text-[15px]">
-            {siteConfig.brandName}
-          </span>
+          <img
+            src={siteConfig.logoHorizontalUrl}
+            alt={siteConfig.logoAlt}
+            className="h-11 w-auto rounded-lg transition-transform duration-300 group-hover:scale-105 sm:h-12"
+          />
         </Link>
 
         {/* Minimal Desktop Navigation */}
