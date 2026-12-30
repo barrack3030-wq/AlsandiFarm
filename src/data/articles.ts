@@ -25,6 +25,69 @@ export interface Article {
  */
 export const articles: Article[] = [
   {
+    slug: 'cara-memesan-dan-merawat-doc-ayam-kub',
+    title: 'Cara Memesan dan Merawat DOC Ayam KUB yang Baru Tiba',
+    category: 'Pembibitan',
+    publishedAt: '2026-12-31',
+    readingTime: '4 menit baca',
+    excerpt:
+      'Panduan praktis untuk peternak di Sulawesi Tengah: apa yang disiapkan sebelum memesan DOC ayam KUB dan cara merawatnya pada hari-hari pertama.',
+    image: brandAssets.docKubPenuh,
+    imageAlt: 'Anak ayam KUB berkumpul di sekitar tempat minum',
+    imagePosition: 'object-center',
+    sections: [
+      {
+        heading: 'Sebelum memesan',
+        paragraphs: [
+          'DOC (Day Old Chick) adalah anak ayam umur sehari. KUB (Kampung Unggul Balitbangtan) adalah ayam kampung unggul hasil seleksi lembaga penelitian Kementerian Pertanian. Sebelum memesan, pastikan tempatnya sudah siap.',
+          'AL SANDI FARM di Mansahang, Toili, melayani pesanan untuk wilayah Sulawesi Tengah. Saat menghubungi kami lewat WhatsApp, sampaikan:',
+        ],
+        bullets: [
+          'Jumlah DOC yang dibutuhkan.',
+          'Alamat lengkap beserta kecamatan dan kabupaten.',
+          'Tanggal Anda siap menerima.',
+          'Pertanyaan tentang stok, cara pengiriman, dan vaksin yang sudah diberikan.',
+        ],
+      },
+      {
+        heading: 'Siapkan kandang sebelum DOC tiba',
+        paragraphs: ['Selesaikan persiapan paling lambat sehari sebelumnya:'],
+        bullets: [
+          'Bersihkan dan desinfeksi kotak brooder serta peralatan.',
+          'Pasang alas koran, lalu ganti bila basah atau kotor.',
+          'Nyalakan pemanas lebih awal agar kotak sudah hangat.',
+          'Siapkan tempat minum dan tempat pakan yang mudah dijangkau.',
+          'Jangan terlalu padat. Sebagai acuan, kotak 100 x 50 x 40 cm menampung sekitar 30 sampai 70 ekor.',
+        ],
+      },
+      {
+        heading: 'Hari pertama: minum dulu, lalu pakan',
+        paragraphs: [
+          'Setelah perjalanan, berikan air minum bersih yang dicampur sedikit gula merah, sekitar 2% (20 gram per liter air). Sesudah anak ayam minum, berikan pakan starter sedikit demi sedikit tetapi sering.',
+          'Air minum harus selalu tersedia. Ganti dan cuci tempat minum secara rutin.',
+        ],
+      },
+      {
+        heading: 'Atur kehangatan dari perilaku anak ayam',
+        paragraphs: [
+          'DOC belum mampu mengatur suhu tubuhnya sendiri, sehingga pemanas dibutuhkan terutama pada minggu-minggu awal dan malam hari. Angka suhu anjuran berbeda antar panduan, jadi amati juga perilakunya:',
+        ],
+        bullets: [
+          'Bergerombol di bawah lampu: kotak terlalu dingin.',
+          'Menjauhi lampu dan megap-megap: terlalu panas.',
+          'Menyebar merata, aktif makan dan minum: suhunya nyaman.',
+        ],
+      },
+      {
+        heading: 'Vaksinasi dan tanda bahaya',
+        paragraphs: [
+          'Tanyakan riwayat vaksin DOC saat memesan, lalu susun jadwal lanjutan, termasuk vaksin ND (tetelo), bersama petugas peternakan atau dokter hewan setempat.',
+          'Segera hubungi petugas bila ada anak ayam yang lesu, tidak mau makan, diare, sulit bernapas, atau mati mendadak. Pisahkan ayam yang sakit dari yang sehat.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'tips-memilih-bibit-ayam-berkualitas',
     title: 'Tips Memilih Bibit Ayam yang Berkualitas',
     category: 'Pembibitan',
