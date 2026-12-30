@@ -137,15 +137,16 @@ export function AboutPage() {
               {siteConfig.tagline}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#222624]/85">
-              AL SANDI FARM merupakan usaha yang bergerak dalam bidang peternakan unggas dan
-              penyediaan berbagai kebutuhan peternakan. Berlokasi di Toili, Kabupaten Banggai,
-              AL SANDI FARM hadir untuk mendukung kebutuhan produk unggas dan perlengkapan
-              peternakan.
+              AL SANDI FARM adalah usaha peternakan yang terletak di Mansahang, Kecamatan Toili,
+              Kabupaten Banggai, Sulawesi Tengah, dipimpin oleh Joko Purnomo, S.Pd. Dengan
+              pengalaman 10 tahun, farm ini memiliki lahan 5.000 m² dan menyediakan berbagai
+              kebutuhan unggas, termasuk telur dan daging ayam, DOC, serta pakan ternak.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#222624]/85">
-              Melalui penggabungan profil peternakan dan katalog toko online, kami berupaya
-              memberikan informasi produk yang jelas, pelayanan komunikasi yang mudah
-              dijangkau, serta alur pemesanan yang praktis melalui WhatsApp.
+              AL SANDI FARM berkomitmen untuk membangun kemandirian ekonomi masyarakat dengan
+              memberikan pendampingan dan pengetahuan kepada petani dan peternak setempat,
+              berupaya menjadi mitra terpercaya dalam kemajuan pertanian dan peternakan di
+              daerah tersebut.
             </p>
           </Reveal>
         </div>
