@@ -1,3 +1,32 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "art_f30cb859df064629",
+      "createdAt": "2027-01-01T02:25:27.972Z",
+      "slug": "memiliha-ayam-yang-fresh",
+      "title": "Memiliha Ayam yang FREsh",
+      "category": "Edukasi",
+      "tags": [
+        "ayam",
+        "daging",
+        "segar"
+      ],
+      "content": "Memilih **ayam segar** bisa dilakukan hanya dengan melihat warna, mencium bau, dan merasakan teksturnya.<div><br></div><div>Ayam yang baik akan menghasilkan masakan lebih gurih dan lebih aman dimakan. Sebelum membeli, periksa lima hal ini.</div><div><br></div><div>- **Warna**: Daging berwarna merah muda dan merata, dengan lemak putih atau kekuningan bersih. Hindari yang keabu-abuan, kehijauan, atau punya bercak gelap.</div><div>- **Bau**: Baunya segar dan sangat ringan. Bau asam, amis menyengat, atau busuk adalah tanda ayam sudah tidak layak.</div><div>- **Tekstur**: Daging terasa kenyal dan kembali ke bentuk semula setelah ditekan pelan. Permukaan yang lengket dan berlendir sebaiknya ditinggalkan.</div><div>- **Kulit dan mata**: Pada ayam utuh, kulit tampak utuh dan tidak banyak robek. Matanya jernih dan menonjol, bukan keruh dan cekung.</div><div>- **Kemasan**: Ayam kemasan harus terasa dingin, kemasannya rapat, dan cairannya tidak keruh atau berlebihan. Periksa juga tanggal kedaluwarsanya.</div><div><br></div><div>Sesampai di rumah, simpan ayam dalam wadah tertutup di rak paling bawah kulkas agar cairannya tidak menetes ke makanan lain, lalu masak dalam 1 sampai 2 hari atau bekukan. Jangan mencuci ayam mentah karena cipratan airnya bisa menyebarkan bakteri ke dapur.</div>",
+      "image": "images/articles/memiliha-ayam-yang-fresh.webp",
+      "altText": "",
+      "status": "published",
+      "publishDate": "2027-01-01",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "updatedAt": "2027-01-01T02:27:34.680Z"
+    }
+  ]
 }
