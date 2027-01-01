@@ -1,3 +1,286 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "pro_telur-ayam-kampung",
+      "createdAt": "2027-01-01T02:30:13.000Z",
+      "updatedAt": "2027-01-01T02:30:13.000Z",
+      "everPublished": true,
+      "slug": "telur-ayam-kampung",
+      "name": "Telur Ayam Kampung",
+      "category": "Telur Segar",
+      "shortDescription": "Telur ayam kampung segar pilihan untuk kebutuhan rumah tangga maupun usaha kuliner.",
+      "description": "Telur Ayam Kampung segar dari lingkungan peternakan yang terjaga. Silakan pilih jumlah pesanan Anda atau hubungi AL SANDI FARM via WhatsApp untuk konfirmasi stok terbaru.",
+      "price": 0,
+      "unit": "rak",
+      "stock": 0,
+      "image": "images/products/telur-ayam-kampung.jpg",
+      "gallery": [],
+      "status": "published",
+      "featured": true,
+      "altText": "Telur ayam kampung di rak telur",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "stockStatus": "available",
+      "purchaseMode": "direct_cart",
+      "illustrationKey": "eggs",
+      "imagePosition": "object-center",
+      "specifications": [
+        {
+          "label": "Kategori",
+          "value": "Telur Segar"
+        },
+        {
+          "label": "Satuan Penjualan",
+          "value": "Per rak (dapat disesuaikan)"
+        },
+        {
+          "label": "Area Layanan",
+          "value": "Toili, Kabupaten Banggai"
+        }
+      ]
+    },
+    {
+      "id": "pro_doc-ayam-kub",
+      "createdAt": "2027-01-01T02:30:13.000Z",
+      "updatedAt": "2027-01-01T02:30:13.000Z",
+      "everPublished": true,
+      "slug": "doc-ayam-kub",
+      "name": "DOC Ayam KUB",
+      "category": "DOC & Bibit Ayam KUB",
+      "shortDescription": "DOC Ayam KUB (Day Old Chick) sehat sebagai langkah awal budidaya ayam kampung unggul.",
+      "description": "DOC Ayam KUB diperuntukkan bagi peternak yang ingin memulai atau menambah populasi kandang ayam kampung unggul. Silakan tentukan kuantitas pesanan atau konfirmasi jadwal ketersediaan melalui WhatsApp.",
+      "price": 0,
+      "unit": "boks",
+      "stock": 0,
+      "image": "images/products/doc-ayam-kub.jpg",
+      "gallery": [],
+      "status": "published",
+      "featured": true,
+      "altText": "Anak ayam KUB di kotak pemeliharaan",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "stockStatus": "confirm",
+      "purchaseMode": "inquiry_only",
+      "illustrationKey": "chick",
+      "imagePosition": "object-center",
+      "specifications": [
+        {
+          "label": "Kategori",
+          "value": "DOC & Bibit Ayam KUB"
+        },
+        {
+          "label": "Satuan Pemesanan",
+          "value": "Per boks / ekor (konfirmasi via WhatsApp)"
+        },
+        {
+          "label": "Jadwal",
+          "value": "Konfirmasi melalui WhatsApp"
+        }
+      ]
+    },
+    {
+      "id": "pro_bibit-ayam-kub",
+      "createdAt": "2027-01-01T02:30:13.000Z",
+      "updatedAt": "2027-01-01T02:30:13.000Z",
+      "everPublished": true,
+      "slug": "bibit-ayam-kub",
+      "name": "Bibit Ayam KUB",
+      "category": "DOC & Bibit Ayam KUB",
+      "shortDescription": "Bibit Ayam KUB pilihan untuk mendukung usaha peternakan ayam kampung skala rumah tangga maupun usaha.",
+      "description": "Bibit Ayam KUB disiapkan untuk membantu peternak mendapatkan awal pemeliharaan yang baik. Hubungi AL SANDI FARM untuk menanyakan usia bibit dan jadwal ketersediaan terkini.",
+      "price": 0,
+      "unit": "ekor",
+      "stock": 0,
+      "image": "images/products/bibit-ayam-kub.jpg",
+      "gallery": [],
+      "status": "published",
+      "featured": true,
+      "altText": "Bibit Ayam KUB di kandang beralas sekam",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "stockStatus": "confirm",
+      "purchaseMode": "inquiry_only",
+      "illustrationKey": "chick",
+      "imagePosition": "object-center",
+      "specifications": [
+        {
+          "label": "Kategori",
+          "value": "DOC & Bibit Ayam KUB"
+        },
+        {
+          "label": "Satuan Pemesanan",
+          "value": "Per ekor (konfirmasi via WhatsApp)"
+        },
+        {
+          "label": "Ketersediaan",
+          "value": "Konfirmasi melalui WhatsApp"
+        }
+      ]
+    },
+    {
+      "id": "pro_telur-ayam-horn",
+      "createdAt": "2027-01-01T02:30:13.000Z",
+      "updatedAt": "2027-01-01T02:30:13.000Z",
+      "everPublished": true,
+      "slug": "telur-ayam-horn",
+      "name": "Telur Ayam Horn",
+      "category": "Telur Segar",
+      "shortDescription": "Telur Ayam Horn segar bercangkang kuat untuk kebutuhan dapur harian dan usaha makanan.",
+      "description": "Telur Ayam Horn segar untuk kebutuhan konsumsi sehari-hari, warung, maupun usaha kuliner. Pilih jumlah rak yang diinginkan untuk langsung dihitung estimasinya di keranjang atau konfirmasi via WhatsApp.",
+      "price": 0,
+      "unit": "rak",
+      "stock": 0,
+      "image": "images/products/telur-ayam-horn.jpg",
+      "gallery": [],
+      "status": "published",
+      "featured": true,
+      "altText": "Telur ayam horn segar tersusun rapi pada wadah keramik",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "stockStatus": "available",
+      "purchaseMode": "direct_cart",
+      "illustrationKey": "eggs",
+      "imagePosition": "object-center",
+      "specifications": [
+        {
+          "label": "Kategori",
+          "value": "Telur Segar"
+        },
+        {
+          "label": "Satuan Penjualan",
+          "value": "Per rak (dapat disesuaikan)"
+        },
+        {
+          "label": "Ketersediaan Aktual",
+          "value": "Konfirmasi melalui WhatsApp"
+        }
+      ]
+    },
+    {
+      "id": "pro_daging-ayam-kampung",
+      "createdAt": "2027-01-01T02:30:13.000Z",
+      "updatedAt": "2027-01-01T02:30:13.000Z",
+      "everPublished": true,
+      "slug": "daging-ayam-kampung",
+      "name": "Daging Ayam Kampung",
+      "category": "Daging Ayam Kampung",
+      "shortDescription": "Daging Ayam Kampung segar pilihan untuk kebutuhan konsumsi keluarga, acara, maupun kuliner.",
+      "description": "Daging Ayam Kampung segar yang terjaga kualitasnya. Tentukan jumlah pesanan Anda pada fitur kuantitas atau hubungi tim AL SANDI FARM untuk menanyakan ukuran dan ketersediaan hari ini.",
+      "price": 0,
+      "unit": "ekor",
+      "stock": 0,
+      "image": "images/products/daging-ayam-kampung.jpg",
+      "gallery": [],
+      "status": "published",
+      "featured": true,
+      "altText": "Daging ayam kampung segar di atas kertas alami dan talenan kayu",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "stockStatus": "available",
+      "purchaseMode": "direct_cart",
+      "illustrationKey": "poultry",
+      "imagePosition": "object-center",
+      "specifications": [
+        {
+          "label": "Kategori",
+          "value": "Daging Ayam Kampung"
+        },
+        {
+          "label": "Satuan Penjualan",
+          "value": "Per ekor"
+        },
+        {
+          "label": "Area Layanan",
+          "value": "Toili, Kabupaten Banggai"
+        }
+      ]
+    },
+    {
+      "id": "pro_pakan-ternak",
+      "createdAt": "2027-01-01T02:30:13.000Z",
+      "updatedAt": "2027-01-01T02:30:13.000Z",
+      "everPublished": true,
+      "slug": "pakan-ternak",
+      "name": "Pakan Ternak",
+      "category": "Pakan Ternak",
+      "shortDescription": "Pakan ternak bernutrisi untuk mendukung pertumbuhan dan pemeliharaan unggas harian.",
+      "description": "Pakan Ternak pilihan untuk menunjang kebutuhan nutrisi unggas di berbagai tahap pemeliharaan. Pilih kuantitas karung yang diinginkan atau tanyakan jenis dan ketersediaan merek terbaru melalui WhatsApp.",
+      "price": 0,
+      "unit": "karung",
+      "stock": 0,
+      "image": "images/products/pakan-ternak.jpg",
+      "gallery": [],
+      "status": "published",
+      "featured": true,
+      "altText": "Pakan ternak butiran dan jagung dalam karung goni",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keyword": "",
+        "canonical": "",
+        "ogTitle": "",
+        "ogDescription": "",
+        "ogImage": "",
+        "robots": "index"
+      },
+      "stockStatus": "available",
+      "purchaseMode": "direct_cart",
+      "illustrationKey": "feed",
+      "imagePosition": "object-center",
+      "specifications": [
+        {
+          "label": "Kategori",
+          "value": "Pakan Ternak"
+        },
+        {
+          "label": "Satuan Penjualan",
+          "value": "Per karung"
+        },
+        {
+          "label": "Jenis & Merek",
+          "value": "Konfirmasi melalui WhatsApp"
+        }
+      ]
+    }
+  ]
 }

@@ -1,6 +1,5 @@
 # Status CMS
 
-- Panel admin aktif di `/admin/`; backend Apps Script mode satu repo (`cms-data/`, `public/data/`, `public/images/`).
-- **Belum tersambung:** website React masih membaca `src/data/*.ts`. Isian dari CMS belum tampil di website.
-- Sisa pekerjaan: halaman React membaca `public/data/*.json`, migrasi data lama, prerender/SEO, dan pratinjau konten.
-- `INSTALLATION.md` dan `DEVELOPER_GUIDE.md` masih menggambarkan pemasangan dua repo dan website statis.
+- Panel admin di `/admin/`; backend Apps Script mode satu repo (`cms-data/`, `public/data/`, `public/images/`).
+- **Tersambung saat build** (`src/data/cms.ts`): artikel, produk, dan galeri dari CMS. CMS adalah satu-satunya sumber data produk, artikel, dan galeri.
+- **Belum tersambung:** Konten Website (beranda, tentang, kontak, footer), SEO beranda, tombol pesan/format WhatsApp, pratinjau konten.

@@ -1,4 +1,5 @@
 import { brandAssets } from '../config/site';
+import { cmsProducts } from './cms';
 
 export type IllustrationKey =
   | 'poultry'
@@ -25,7 +26,7 @@ export interface Category {
  * DATA KATEGORI PRODUK AL SANDI FARM
  * Fokus hanya pada 4 kategori utama sesuai produk resmi yang dijual.
  */
-export const categories: Category[] = [
+const builtInCategories: Category[] = [
   {
     slug: 'telur-segar',
     name: 'Telur Segar',
@@ -71,6 +72,29 @@ export const categories: Category[] = [
     illustrationKey: 'feed',
   },
 ];
+
+const toSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+/** Nama kategori bawaan CMS yang sama artinya dengan kategori website. */
+const ALIASES: Record<string, string> = { 'telur ayam': 'telur-segar', 'daging ayam segar': 'daging-ayam-kampung' };
+
+export function cmsCategorySlug(name: string): string {
+  const key = name.trim().toLowerCase();
+  return builtInCategories.find((c) => c.name.toLowerCase() === key)?.slug ?? ALIASES[key] ?? toSlug(name);
+}
+
+/** Kategori baru hanya muncul bila ada produk tayang yang memakainya. */
+const extra: Category[] = Array.from(new Set(cmsProducts.map((p) => p.category)))
+  .filter((name) => !builtInCategories.some((c) => c.slug === cmsCategorySlug(name)))
+  .map((name) => ({
+    slug: cmsCategorySlug(name),
+    name,
+    shortDescription: `Pilihan ${name} dari AL SANDI FARM.`,
+    description: `Pilihan ${name} dari AL SANDI FARM di Toili, Kabupaten Banggai.`,
+    imageAlt: name,
+    illustrationKey: 'poultry',
+  }));
+
+export const categories: Category[] = [...builtInCategories, ...extra];
 
 export function getCategoryBySlug(slug: string): Category | undefined {
   return categories.find((item) => item.slug === slug);

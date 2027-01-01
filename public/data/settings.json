@@ -1,18 +1,21 @@
 {
   "categories": {
     "products": [
-      "Ayam Hidup",
-      "Ayam Potong",
-      "Daging Ayam Segar",
-      "Telur Ayam",
-      "Produk Peternakan Lainnya"
+      "Telur Segar",
+      "DOC & Bibit Ayam KUB",
+      "Daging Ayam Kampung",
+      "Pakan Ternak"
     ],
     "articles": [
       "Berita Peternakan",
       "Edukasi",
       "Informasi Produk",
       "Aktivitas Farm",
-      "Tips Peternakan"
+      "Tips Peternakan",
+      "Profil Peternakan",
+      "Pembibitan",
+      "Budidaya",
+      "Pakan & Nutrisi"
     ],
     "gallery": [
       "Aktivitas Peternakan",
@@ -20,7 +23,10 @@
       "Proses Produksi",
       "Produk",
       "Distribusi",
-      "Dokumentasi Kegiatan"
+      "Dokumentasi Kegiatan",
+      "Kandang & Aktivitas",
+      "Ayam & Bibit KUB",
+      "Telur Segar"
     ]
   },
   "ordersEnabled": false
