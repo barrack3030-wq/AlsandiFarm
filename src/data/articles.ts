@@ -1,4 +1,5 @@
 import { brandAssets } from '../config/site';
+import { cmsArticles, cmsHtml, cmsImage, plainText } from './cms';
 
 export interface ArticleSection {
   heading: string;
@@ -17,13 +18,15 @@ export interface Article {
   imageAlt: string;
   imagePosition?: string;
   sections: ArticleSection[];
+  /** Isi dari CMS (sudah disanitasi). Dipakai menggantikan sections. */
+  html?: string;
 }
 
 /**
  * DATA ARTIKEL EDUKASI PETERNAKAN
  * Konten berikut bersifat informatif umum untuk pembaca dan peternak.
  */
-export const articles: Article[] = [
+const builtInArticles: Article[] = [
   {
     slug: 'peternakan-ayam-kub-di-toili-banggai',
     title: 'Peternakan Ayam KUB di Toili, Banggai: Mengenal AL SANDI FARM',
@@ -250,6 +253,27 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+const fromCms: Article[] = cmsArticles.map((a) => {
+  const text = plainText(a.content);
+  return {
+    slug: a.slug,
+    title: a.title,
+    category: a.category,
+    publishedAt: a.publishDate,
+    readingTime: `${Math.max(1, Math.round(text.split(' ').length / 200))} menit baca`,
+    excerpt: a.seo?.description || (text.length > 155 ? `${text.slice(0, 152).trimEnd()}…` : text),
+    image: cmsImage(a.image),
+    imageAlt: a.altText || a.title,
+    sections: [],
+    html: cmsHtml(a.content),
+  };
+});
+
+export const articles: Article[] = [
+  ...fromCms,
+  ...builtInArticles.filter((item) => !fromCms.some((c) => c.slug === item.slug)),
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function getArticleBySlug(slug: string): Article | undefined {
   return articles.find((item) => item.slug === slug);
