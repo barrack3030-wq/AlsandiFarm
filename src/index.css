@@ -80,6 +80,13 @@
     linear-gradient(135deg, #12281D 0%, #1B3B2B 56%, #254F3A 100%);
 }
 
+/* Warna tepi atas sama persis dengan gelombang di atasnya, agar tidak tampak garis sambungan */
+.bg-forest-footer {
+  background-image:
+    radial-gradient(ellipse 40% 45% at 88% 55%, rgba(197, 155, 39, 0.22) 0%, transparent 100%),
+    linear-gradient(90deg, #12281D 0%, #1B3B2B 56%, #254F3A 100%);
+}
+
 .bg-forest-header {
   background-image: linear-gradient(90deg, #12281D 0%, #1B3B2B 50%, #234936 100%);
 }

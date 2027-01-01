@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { categories } from '../data/categories';
@@ -16,6 +16,9 @@ const quickLinks = [
 ];
 
 export function Footer() {
+  // Halaman Kontak berakhir dengan latar krem, jadi gelombangnya harus mengikuti warna itu
+  const { pathname } = useLocation();
+  const endsInCream = pathname.replace(/\/$/, '') === '/kontak';
   const socialLinks = [
     { label: 'Instagram', url: siteConfig.social.instagram },
     { label: 'Facebook', url: siteConfig.social.facebook },
@@ -24,8 +27,8 @@ export function Footer() {
 
   return (
     <>
-      <WaveDivider variant="alabasterToFooter" />
-      <footer className="bg-forest-cta text-[#EAE5DA]">
+      <WaveDivider variant={endsInCream ? 'creamToFooter' : 'alabasterToFooter'} />
+      <footer className="bg-forest-footer relative text-[#EAE5DA]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}

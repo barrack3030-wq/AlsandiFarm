@@ -5,7 +5,8 @@ export type WaveVariant =
   | 'heroToAlabaster'
   | 'alabasterToCream'
   | 'creamToAlabaster'
-  | 'alabasterToFooter';
+  | 'alabasterToFooter'
+  | 'creamToFooter';
 
 interface WaveDividerProps {
   variant: WaveVariant;
@@ -18,6 +19,7 @@ const variants: Record<WaveVariant, { wrapper: string; front: [string, string, s
   alabasterToCream: { wrapper: 'bg-[#FAF8F5]', front: ['#F3EFE7', '#F1ECE3', '#EDE8DD'] },
   creamToAlabaster: { wrapper: 'bg-[#F0EBE1]', front: ['#FAF8F5', '#FAF8F5', '#FAF8F5'], flip: true },
   alabasterToFooter: { wrapper: 'bg-[#FAF8F5]', front: ['#12281D', '#1B3B2B', '#254F3A'] },
+  creamToFooter: { wrapper: 'bg-[#EAE5DA]', front: ['#12281D', '#1B3B2B', '#254F3A'] },
 };
 
 /**
