@@ -1,5 +1,5 @@
 import { pageSeo } from '../config/seo';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
@@ -11,13 +11,11 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '../components/MotionPrimitives';
-import { ProductCard } from '../components/ProductCard';
 import { WaveDivider } from '../components/WaveDivider';
 import { useWhatsApp } from '../components/WhatsAppContext';
 import { brandAssets, siteConfig } from '../config/site';
 import { articles } from '../data/articles';
 import { categories } from '../data/categories';
-import { products } from '../data/products';
 import { cn, usePageSeo } from '../lib/utils';
 
 const heroSlides = [
@@ -94,7 +92,6 @@ export function HomePage() {
 
   const { openWhatsApp } = useWhatsApp();
   const [activeSlide, setActiveSlide] = useState(0);
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -104,11 +101,6 @@ export function HomePage() {
   }, []);
 
   const currentSlide = heroSlides[activeSlide];
-
-  const displayedProducts = useMemo(() => {
-    if (selectedCategory === 'all') return products;
-    return products.filter((item) => item.categorySlug === selectedCategory);
-  }, [selectedCategory]);
 
   const prevSlide = () =>
     setActiveSlide((c) => (c - 1 + heroSlides.length) % heroSlides.length);
@@ -277,8 +269,8 @@ export function HomePage() {
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
                 Kategori Produk
               </p>
-              <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
-                Empat lini utama kami
+              <h2 className="text-forest-gradient mt-3 !font-poppins text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-tight">
+                Produk Unggulan Kami
               </h2>
             </div>
             <Link
@@ -303,76 +295,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <WaveDivider variant="creamToAlabaster" />
-
-      {/* 4. ONLINE STORE — 6 UNIQUE-PHOTO PRODUCTS */}
-      <section id="toko-online" className="bg-alabaster-gradient py-16 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="flex flex-col items-start justify-between gap-6 border-b border-[#1B3B2B]/10 pb-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
-                Katalog &amp; Toko
-              </p>
-              <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
-                Pilihan produk unggas &amp; pakan
-              </h2>
-            </div>
-
-            {/* Minimal underline filter navigation */}
-            <div
-              className="flex flex-wrap items-center gap-x-6 gap-y-2"
-              role="group"
-              aria-label="Filter kategori produk"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedCategory('all')}
-                className={cn(
-                  'border-b pb-1.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer',
-                  selectedCategory === 'all'
-                    ? 'border-[#1B3B2B] text-[#1B3B2B]'
-                    : 'border-transparent text-[#5B635E] hover:text-[#1B3B2B]'
-                )}
-              >
-                Semua ({products.length})
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.slug)}
-                  className={cn(
-                    'border-b pb-1.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer',
-                    selectedCategory === cat.slug
-                      ? 'border-[#1B3B2B] text-[#1B3B2B]'
-                      : 'border-transparent text-[#5B635E] hover:text-[#1B3B2B]'
-                  )}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {displayedProducts.map((product) => (
-              <motion.div
-                key={product.slug}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.32, ease: FARM_EASE }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <WaveDivider variant="alabasterToCream" />
-
-      {/* 5. STANDARDS — MINIMAL 4-COLUMN HAIRLINE GRID */}
+      {/* 4. STANDARDS — MINIMAL 4-COLUMN HAIRLINE GRID */}
       <section className="bg-cream-gradient py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="max-w-xl">
@@ -410,7 +333,7 @@ export function HomePage() {
 
       <WaveDivider variant="creamToAlabaster" />
 
-      {/* 6. EDITORIAL JOURNAL — 2-COLUMN CALM GRID */}
+      {/* 5. EDITORIAL JOURNAL — 2-COLUMN CALM GRID */}
       <section className="bg-[#FAF8F5] py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -444,7 +367,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. QUIET CORPORATE CTA */}
+      {/* 6. QUIET CORPORATE CTA */}
       <section className="bg-[#FAF8F5] pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="bg-forest-cta flex flex-col items-start justify-between gap-8 rounded-3xl px-8 py-14 text-[#FAF8F5] shadow-xl shadow-[#12281D]/15 sm:px-14 sm:py-16 lg:flex-row lg:items-center">
