@@ -1,0 +1,27 @@
+{
+  "categories": {
+    "products": [
+      "Ayam Hidup",
+      "Ayam Potong",
+      "Daging Ayam Segar",
+      "Telur Ayam",
+      "Produk Peternakan Lainnya"
+    ],
+    "articles": [
+      "Berita Peternakan",
+      "Edukasi",
+      "Informasi Produk",
+      "Aktivitas Farm",
+      "Tips Peternakan"
+    ],
+    "gallery": [
+      "Aktivitas Peternakan",
+      "Kandang",
+      "Proses Produksi",
+      "Produk",
+      "Distribusi",
+      "Dokumentasi Kegiatan"
+    ]
+  },
+  "ordersEnabled": false
+}
