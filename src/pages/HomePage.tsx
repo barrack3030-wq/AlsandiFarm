@@ -23,16 +23,16 @@ import { cn, usePageSeo } from '../lib/utils';
 const heroSlides = [
   {
     id: 'farm',
-    eyebrow: 'Toili · Kabupaten Banggai',
-    headline: 'Kualitas Terbaik untuk Peternakan Anda.',
+    eyebrow: 'AL SANDI FARM',
+    headline: 'Pusat Produk Peternakan dan Kebutuhan Unggas di Toili, Banggai.',
     subheadline:
-      'AL SANDI FARM menghadirkan Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC Ayam KUB, Bibit Ayam KUB, dan Pakan Ternak.',
+      'Menyediakan telur ayam, daging ayam, DOC, dan pakan ternak dengan mengutamakan kualitas produk serta membangun kemitraan yang terpercaya.',
     image: brandAssets.heroFarm,
     alt: 'Kandang pembesaran ayam AL SANDI FARM',
-    ctaLabel: 'Lihat Katalog',
+    ctaLabel: 'Lihat Produk',
     ctaTo: '/produk',
-    secondaryLabel: 'Tentang Kami',
-    secondaryTo: '/tentang-kami',
+    secondaryLabel: 'Hubungi Kami',
+    secondaryTo: '/kontak',
   },
   {
     id: 'eggs',
@@ -151,7 +151,7 @@ export function HomePage() {
                   {currentSlide.eyebrow}
                 </p>
 
-                <h1 className="mt-5 font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#FAF8F5]">
+                <h1 className="mt-5 font-poppins text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#FAF8F5]">
                   {currentSlide.headline}
                 </h1>
 
@@ -162,13 +162,13 @@ export function HomePage() {
                 <div className="mt-9 flex flex-wrap items-center gap-6">
                   <Link
                     to={currentSlide.ctaTo}
-                    className="bg-gold-gradient inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold text-[#12281D] shadow-md transition-all duration-200 hover:shadow-lg whitespace-nowrap"
+                    className="bg-gold-gradient inline-flex h-12 items-center justify-center rounded-full px-7 font-poppins text-sm font-bold text-[#12281D] shadow-md transition-all duration-200 hover:shadow-lg whitespace-nowrap"
                   >
                     {currentSlide.ctaLabel}
                   </Link>
                   <Link
                     to={currentSlide.secondaryTo}
-                    className="group inline-flex items-center gap-2 border-b border-[#EAE5DA]/45 pb-1 text-sm font-medium text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
+                    className="group inline-flex items-center gap-2 border-b border-[#EAE5DA]/45 pb-1 font-poppins text-sm font-bold text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
                   >
                     <span>{currentSlide.secondaryLabel}</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -463,7 +463,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(undefined, 'Konsultasi AL SANDI FARM')}
-                className="bg-gold-gradient inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold text-[#12281D] shadow-md transition-all hover:shadow-lg whitespace-nowrap cursor-pointer"
+                className="bg-gold-gradient inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 font-poppins text-sm font-bold text-[#12281D] shadow-md transition-all hover:shadow-lg whitespace-nowrap cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Hubungi via WhatsApp</span>
