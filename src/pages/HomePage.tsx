@@ -341,7 +341,7 @@ export function HomePage() {
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
                 Jurnal &amp; Edukasi
               </p>
-              <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
+              <h2 className="text-forest-gradient mt-3 !font-poppins text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-tight">
                 Wawasan peternakan
               </h2>
             </div>
