@@ -302,8 +302,8 @@ export function HomePage() {
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
               Prinsip Kerja
             </p>
-            <h2 className="text-forest-gradient mt-3 font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-tight">
-              Mengapa pelanggan memilih AL SANDI FARM
+            <h2 className="text-forest-gradient mt-3 !font-poppins text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-tight">
+              Komitmen Kami untuk Setiap Pelanggan
             </h2>
           </Reveal>
 
