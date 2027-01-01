@@ -76,14 +76,23 @@ export function ArticleDetailPage() {
             <p className="mt-4 text-lg leading-relaxed text-[#254F3A]">{article.excerpt}</p>
           </header>
 
-          <figure className="mt-8 overflow-hidden rounded-[28px] border border-[#1B3B2B]/12 bg-[#EAE5DA] sm:rounded-[40px]">
-            <img
-              src={article.image}
-              alt={article.imageAlt}
-              referrerPolicy="no-referrer"
-              className={`aspect-[16/9] w-full object-cover ${article.imagePosition ?? 'object-center'}`}
+          {article.image && (
+            <figure className="mt-8 overflow-hidden rounded-[28px] border border-[#1B3B2B]/12 bg-[#EAE5DA] sm:rounded-[40px]">
+              <img
+                src={article.image}
+                alt={article.imageAlt}
+                referrerPolicy="no-referrer"
+                className={`aspect-[16/9] w-full object-cover ${article.imagePosition ?? 'object-center'}`}
+              />
+            </figure>
+          )}
+
+          {article.html && (
+            <div
+              className="mt-10 space-y-4 text-base leading-[1.75] text-[#222624] [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:text-xl [&_h3]:font-bold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-4"
+              dangerouslySetInnerHTML={{ __html: article.html }}
             />
-          </figure>
+          )}
 
           <div className="mt-10 space-y-9">
             {article.sections.map((section) => (

@@ -91,6 +91,9 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#5B635E]">
           {product.shortDescription}
         </p>
+        {product.priceLabel && (
+          <p className="mt-2 text-sm font-bold text-[#1B3B2B]">{product.priceLabel}</p>
+        )}
 
         {/* Minimal quantity & actions */}
         <div className="mt-4 space-y-2.5">

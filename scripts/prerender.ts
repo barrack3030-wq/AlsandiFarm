@@ -62,3 +62,11 @@ for (const page of pages) {
   }
 }
 console.log(`prerender: ${pages.length} halaman`);
+
+// Tambahkan halaman yang belum ada di sitemap statis (misalnya dari CMS).
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+const missing = pages.filter((p) => !p.noindex && p.path !== '/' && !sitemap.includes(`${SITE}${p.path}<`));
+writeFileSync(
+  'dist/sitemap.xml',
+  sitemap.replace('</urlset>', `${missing.map((p) => `  <url><loc>${escape(SITE + p.path)}</loc></url>\n`).join('')}</urlset>`)
+);

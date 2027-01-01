@@ -1,22 +1,19 @@
 import { brandAssets } from '../config/site';
+import { cmsImage, cmsPhotos } from './cms';
 
-export type GalleryCategory =
-  | 'Semua'
-  | 'Kandang & Aktivitas'
-  | 'Ayam & Bibit KUB'
-  | 'Telur Segar';
+export type GalleryCategory = string;
 
 export interface GalleryItem {
   id: string;
   title: string;
-  category: Exclude<GalleryCategory, 'Semua'>;
+  category: string;
   caption: string;
   image: string;
   imageAlt: string;
   imagePosition?: string;
 }
 
-export const galleryCategories: GalleryCategory[] = [
+const builtInCategories: GalleryCategory[] = [
   'Semua',
   'Kandang & Aktivitas',
   'Ayam & Bibit KUB',
@@ -27,7 +24,7 @@ export const galleryCategories: GalleryCategory[] = [
  * DATA GALERI FOTO AL SANDI FARM
  * Fokus pada aktivitas kandang, ayam kampung & KUB, serta telur segar.
  */
-export const galleryItems: GalleryItem[] = [
+const builtInItems: GalleryItem[] = [
   {
     id: 'kandang-pembesaran',
     title: 'Kandang Pembesaran',
@@ -119,3 +116,17 @@ export const galleryItems: GalleryItem[] = [
     imagePosition: 'object-center',
   },
 ];
+
+const fromCms: GalleryItem[] = cmsPhotos.map((g) => ({
+  id: g.id,
+  title: g.title || g.category,
+  category: g.category,
+  caption: g.description,
+  image: cmsImage(g.image),
+  imageAlt: g.altText || g.title || 'AL SANDI FARM',
+}));
+
+export const galleryItems: GalleryItem[] = [...fromCms, ...builtInItems];
+export const galleryCategories: GalleryCategory[] = Array.from(
+  new Set([...builtInCategories, ...fromCms.map((g) => g.category)])
+);

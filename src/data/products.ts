@@ -1,4 +1,6 @@
 import { brandAssets } from '../config/site';
+import { cmsImage, cmsProducts } from './cms';
+import { cmsCategorySlug } from './categories';
 import type { IllustrationKey } from './categories';
 
 export interface ProductSpecification {
@@ -34,6 +36,8 @@ export interface Product {
   imagePosition?: string;
   illustrationKey: IllustrationKey;
   specifications?: ProductSpecification[];
+  /** Harga dari CMS, contoh: "Rp 45.000 / ekor". */
+  priceLabel?: string;
 }
 
 export const stockStatusLabels: Record<StockStatus, string> = {
@@ -53,7 +57,7 @@ export const stockStatusLabels: Record<StockStatus, string> = {
  * 6. Pakan Ternak
  *
  */
-export const products: Product[] = [
+const builtInProducts: Product[] = [
   {
     slug: 'telur-ayam-kampung',
     name: 'Telur Ayam Kampung',
@@ -192,6 +196,36 @@ export const products: Product[] = [
       { label: 'Jenis & Merek', value: 'Konfirmasi melalui WhatsApp' },
     ],
   },
+];
+
+const fromCms: Product[] = cmsProducts.map((p) => {
+  const ready = p.status === 'published' && p.stock > 0;
+  const priceLabel = p.price > 0 ? `Rp ${String(p.price).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} / ${p.unit}` : undefined;
+  return {
+    slug: p.slug,
+    name: p.name,
+    categorySlug: cmsCategorySlug(p.category),
+    shortDescription: p.shortDescription || p.name,
+    description: p.description || p.shortDescription || p.name,
+    featured: p.featured,
+    unitLabel: p.unit,
+    stockStatus: p.status === 'out_of_stock' ? 'out_of_stock' : ready ? 'available' : 'confirm',
+    purchaseMode: ready ? 'direct_cart' : 'inquiry_only',
+    isSampleInventory: false,
+    image: cmsImage(p.image) || undefined,
+    imageAlt: p.altText || p.name,
+    illustrationKey: 'poultry',
+    priceLabel,
+    specifications: [
+      { label: 'Kategori', value: p.category },
+      ...(priceLabel ? [{ label: 'Harga', value: priceLabel }] : []),
+    ],
+  };
+});
+
+export const products: Product[] = [
+  ...fromCms,
+  ...builtInProducts.filter((item) => !fromCms.some((c) => c.slug === item.slug)),
 ];
 
 export function getFeaturedProducts(): Product[] {
