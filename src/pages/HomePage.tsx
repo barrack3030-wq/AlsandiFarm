@@ -229,24 +229,25 @@ export function HomePage() {
       {/* 2. EDITORIAL BRAND STATEMENT */}
       <section className="bg-alabaster-gradient py-20 sm:py-24 lg:py-28">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
+          <Reveal className="font-poppins lg:col-span-5">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
               Tentang Kami
             </p>
-            <h2 className="text-forest-gradient mt-4 font-display text-[clamp(1.85rem,3.2vw,2.65rem)] font-semibold leading-[1.15]">
-              Peternakan modern yang berfokus pada ketenangan, mutu, dan kejelasan.
+            <h2 className="text-forest-gradient mt-4 !font-poppins text-[clamp(1.85rem,3.2vw,2.65rem)] font-bold leading-[1.25] pb-1">
+              Mengenal Peternakan dan Produk Unggas dari Toili.
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-[#5B635E]">
-              AL SANDI FARM berlokasi di {siteConfig.location.full}. Kami hadir dengan pendekatan
-              sederhana dan jujur: menghadirkan produk unggas pilihan serta pakan ternak dalam
-              pelayanan yang rapi dan mudah diakses.
+              AL SANDI FARM merupakan usaha peternakan yang berlokasi di Mansahang, Kecamatan Toili, Kabupaten Banggai, Sulawesi Tengah. Kami menyediakan berbagai produk unggas dan kebutuhan peternakan untuk memenuhi kebutuhan masyarakat, pelaku usaha, serta mitra peternakan.
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#5B635E]">
+              Dengan pengalaman di bidang peternakan, kami terus mengembangkan usaha dan membangun hubungan kerja sama yang baik dengan pelanggan maupun mitra.
             </p>
             <div className="mt-8">
               <Link
                 to="/tentang-kami"
                 className="group inline-flex items-center gap-2 border-b border-[#1B3B2B]/35 pb-1 text-sm font-medium text-[#1B3B2B] transition-colors hover:border-[#8C6A12] hover:text-[#8C6A12]"
               >
-                <span>Profil Lengkap</span>
+                <span>Kenali AL SANDI FARM</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
