@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "image": "images/gallery/whatsapp-image-2027-01-01-at-08-10-54.webp",
+      "title": "WhatsApp Image 2027 01 01 at 08.10.54",
+      "description": "",
+      "category": "Aktivitas Peternakan",
+      "albumId": "",
+      "altText": "",
+      "featured": false,
+      "status": "published",
+      "id": "gal_8851afa9a3dd402d",
+      "updatedAt": "2027-01-01T03:23:35.597Z",
+      "createdAt": "2027-01-01T03:23:35.597Z"
+    },
+    {
       "id": "gal_kandang-pembesaran",
       "createdAt": "2027-01-01T02:30:13.000Z",
       "updatedAt": "2027-01-01T02:30:13.000Z",
