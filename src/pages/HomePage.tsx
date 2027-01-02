@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, MessageCircle } from 'lucide-react';
 import { CtaBackdrop } from '../components/CtaBackdrop';
+import { CustomerTestimonials } from '../components/CustomerTestimonials';
 import { ArticleCard } from '../components/ArticleCard';
 import { CategoryCard } from '../components/CategoryCard';
 import {
@@ -397,6 +398,8 @@ export function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      <CustomerTestimonials />
 
       <WaveDivider variant="creamToAlabaster" />
 
