@@ -69,6 +69,12 @@
   animation: farmFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Judul di semua halaman: Poppins bold. Sengaja di luar @layer agar menang atas kelas utilitas. */
+h1, h2, h3 {
+  font-family: var(--font-poppins);
+  font-weight: 700;
+}
+
 /* Organic Luxury Gradients */
 .bg-forest-gradient {
   background-image: linear-gradient(135deg, #12281D 0%, #1B3B2B 52%, #254F3A 100%);

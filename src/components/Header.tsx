@@ -101,7 +101,7 @@ export function Header() {
                   end={item.end}
                   className={({ isActive }) =>
                     cn(
-                      'relative py-1 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200',
+                      'relative py-1 font-poppins text-[13px] font-bold tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200',
                       isActive || isProductAlias
                         ? 'text-[#FAF8F5]'
                         : 'text-[#EAE5DA]/75 hover:text-[#FAF8F5]'
@@ -197,7 +197,7 @@ export function Header() {
                       end={item.end}
                       className={({ isActive }) =>
                         cn(
-                          'flex min-h-[48px] items-center text-[15px] font-medium transition-colors',
+                          'flex min-h-[48px] items-center font-poppins text-[15px] font-bold transition-colors',
                           isActive || isProductAlias
                             ? 'text-[#C59B27]'
                             : 'text-[#EAE5DA]/90 hover:text-[#FAF8F5]'
@@ -210,7 +210,7 @@ export function Header() {
                 })}
                 <Link
                   to="/keranjang"
-                  className="flex min-h-[48px] items-center justify-between text-[15px] font-medium text-[#EAE5DA]/90 hover:text-[#FAF8F5]"
+                  className="flex min-h-[48px] items-center justify-between font-poppins text-[15px] font-bold text-[#EAE5DA]/90 hover:text-[#FAF8F5]"
                 >
                   <span>Keranjang Belanja</span>
                   <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-[#C59B27] px-1.5 text-[11px] font-semibold tabular-nums text-[#1B3B2B]">
