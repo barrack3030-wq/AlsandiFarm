@@ -117,14 +117,14 @@ export function AboutPage() {
       <section className="bg-[#FAF8F5] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
           <div className="lg:col-span-5">
-            <figure className="mx-auto max-w-md">
+            <figure className="mx-auto flex h-full max-w-md flex-col justify-center">
               <img
                 src={brandAssets.pemilik}
-                alt="Joko Purnomo, S.Pd., pimpinan AL SANDI FARM"
-                className="aspect-[3/4] w-full rounded-2xl border border-[#1B3B2B]/10 object-cover object-top"
+                alt="Joko Purnomo, S.Pd., Owner AL SANDI FARM"
+                className="aspect-[21/20] w-full rounded-2xl border border-[#1B3B2B]/10 object-cover object-[center_35%]"
               />
               <figcaption className="mt-3 text-center text-sm font-medium text-[#1B3B2B]">
-                Joko Purnomo, S.Pd. — Pimpinan AL SANDI FARM
+                Joko Purnomo, S.Pd. — Owner AL SANDI FARM
               </figcaption>
             </figure>
           </div>
