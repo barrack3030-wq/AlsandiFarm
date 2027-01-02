@@ -2,16 +2,17 @@
   "items": [
     {
       "image": "images/gallery/telur-2.webp",
-      "title": "telur 2",
+      "title": "Hasil Panen Telur Ayam KUB",
       "description": "",
-      "category": "Aktivitas Peternakan",
+      "category": "Produk",
       "albumId": "",
       "altText": "",
       "featured": false,
       "status": "published",
       "id": "gal_60a402f4ecc344cd",
-      "updatedAt": "2027-01-02T02:40:18.274Z",
-      "createdAt": "2027-01-02T02:40:18.274Z"
+      "updatedAt": "2027-01-02T02:41:03.409Z",
+      "createdAt": "2027-01-02T02:40:18.274Z",
+      "everPublished": true
     },
     {
       "image": "images/gallery/554099692-25534289649495009-1388129559556912520-n.webp",
