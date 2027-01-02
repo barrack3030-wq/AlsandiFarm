@@ -7,7 +7,7 @@ interface CategoryCardProps {
 }
 
 // Kartu persegi: foto di atas dengan potongan bawah setengah lingkaran,
-// alas hijau bersudut bulat, dan nama kategori di tengah alas.
+// alas bergradasi hijau tema (seperti header dan footer) bersudut bulat, dan nama kategori di tengah alas.
 export function CategoryCard({ category }: CategoryCardProps) {
   return (
     <Link
@@ -16,7 +16,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 top-[7%] rounded-[12%_12%_17%_17%/13%_13%_18%_18%] bg-linear-to-r from-[#437344] to-[#7ED957] shadow-md shadow-[#12281D]/15"
+        className="absolute inset-x-0 bottom-0 top-[7%] rounded-[12%_12%_17%_17%/13%_13%_18%_18%] bg-linear-to-r from-[#12281D] via-[#1B3B2B] to-[#2E6147] shadow-md shadow-[#12281D]/15"
       />
 
       {/* Radius vertikal 82% dari tinggi 61% = setengah lebar, sehingga lengkungnya lingkaran utuh */}
