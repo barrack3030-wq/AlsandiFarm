@@ -12,6 +12,7 @@ import {
   Thermometer,
   Warehouse,
 } from 'lucide-react';
+import { CtaBackdrop } from '../components/CtaBackdrop';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { GalleryGrid } from '../components/GalleryGrid';
 import { WaveDivider } from '../components/WaveDivider';
@@ -289,12 +290,13 @@ export function AboutPage() {
       {/* Contact CTA */}
       <section className="bg-[#EAE5DA] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#1B3B2B]/10 bg-[#FAF8F5] p-8 sm:p-12 lg:flex-row lg:items-center">
+          <Reveal className="flex flex-col items-start justify-between gap-6 relative isolate overflow-hidden rounded-3xl bg-[#12281D] p-8 sm:p-12 lg:flex-row lg:items-center">
+            <CtaBackdrop />
             <div className="max-w-xl">
-              <h2 className="font-display text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-[#FAF8F5] sm:text-3xl">
                 Ingin menanyakan produk atau kerja sama?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#5B635E] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#EAE5DA]/90 sm:text-base">
                 Tim AL SANDI FARM siap membantu informasi ketersediaan Telur Ayam Kampung,
                 Telur Ayam Horn, Daging Ayam Kampung, DOC/Bibit Ayam KUB, dan Pakan Ternak di
                 Toili.
@@ -309,7 +311,7 @@ export function AboutPage() {
               </Link>
               <Link
                 to="/kontak"
-                className="inline-flex h-11 items-center justify-center rounded-full bg-[#1B3B2B] px-6 text-sm font-medium text-[#FAF8F5] transition-colors hover:bg-[#254F3A] whitespace-nowrap"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-[#EAE5DA]/60 bg-[#12281D]/40 px-6 text-sm font-medium text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
               >
                 Hubungi Kami
               </Link>

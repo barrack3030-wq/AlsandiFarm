@@ -16,9 +16,9 @@ const quickLinks = [
 ];
 
 export function Footer() {
-  // Halaman Kontak berakhir dengan latar krem, jadi gelombangnya harus mengikuti warna itu
+  // Halaman Kontak dan Tentang Kami berakhir dengan latar krem, jadi gelombangnya harus mengikuti warna itu
   const { pathname } = useLocation();
-  const endsInCream = pathname.replace(/\/$/, '') === '/kontak';
+  const endsInCream = ['/kontak', '/tentang-kami'].includes(pathname.replace(/\/$/, ''));
   const socialLinks = [
     { label: 'Instagram', url: siteConfig.social.instagram },
     { label: 'Facebook', url: siteConfig.social.facebook },
