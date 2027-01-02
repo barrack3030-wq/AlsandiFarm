@@ -2,7 +2,7 @@ import { pageSeo } from '../config/seo';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, MessageCircle } from 'lucide-react';
 import { CtaBackdrop } from '../components/CtaBackdrop';
 import { ArticleCard } from '../components/ArticleCard';
 import { CategoryCard } from '../components/CategoryCard';
@@ -64,28 +64,44 @@ const heroSlides = [
 const standards = [
   {
     number: '01',
-    title: 'Kebersihan & Perawatan Terjaga',
+    title: 'Kualitas Produk Diperhatikan',
     description:
-      'Lingkungan pemeliharaan dan penataan produk diperhatikan secara rutin agar tetap layak bagi pelanggan.',
+      'Kebersihan lingkungan pemeliharaan, penanganan, dan penataan produk menjadi perhatian dalam kegiatan sehari-hari.',
   },
   {
     number: '02',
-    title: 'Enam Produk Fokus Utama',
+    title: 'Enam Kebutuhan Peternakan',
     description:
-      'Berkonsentrasi penuh pada Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC KUB, Bibit KUB, dan Pakan Ternak.',
+      'Menyediakan Telur Ayam Kampung, Telur Ayam Horn, Daging Ayam Kampung, DOC KUB, Bibit KUB, dan Pakan Ternak.',
   },
   {
     number: '03',
-    title: 'Pemesanan Praktis & Jelas',
+    title: 'Pesan dengan Lebih Mudah',
     description:
-      'Pemilihan jumlah pesanan dan konfirmasi ketersediaan berlangsung rapi melalui WhatsApp.',
+      'Pelanggan dapat menanyakan produk, jumlah, dan ketersediaan stok melalui WhatsApp sebelum pesanan dikonfirmasi.',
   },
   {
     number: '04',
-    title: 'Berbasis di Toili, Banggai',
+    title: 'Berangkat dari Toili, Banggai',
     description:
-      'Melayani kebutuhan rumah tangga, usaha kuliner, serta peternak di wilayah Sulawesi Tengah.',
+      'Melayani kebutuhan rumah tangga, usaha kuliner, pedagang, dan peternak dengan jangkauan pengiriman yang dapat dikoordinasikan.',
   },
+];
+
+const serviceAreas = [
+  'Kabupaten Banggai',
+  'Banggai Kepulauan',
+  'Banggai Laut',
+  'Morowali',
+  'Morowali Utara',
+  'Tojo Una-Una',
+  'Poso',
+  'Parigi Moutong',
+  'Kota Palu',
+  'Sigi',
+  'Donggala',
+  'Tolitoli',
+  'Buol',
 ];
 
 export function HomePage() {
@@ -332,9 +348,59 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 5. DELIVERY COVERAGE */}
+      <section className="bg-[#FAF8F5] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#8C6A12]">
+                Area Layanan
+              </p>
+              <h2 className="text-forest-gradient mt-3 !font-poppins text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-tight">
+                Dari Toili untuk Kebutuhan di Sulawesi Tengah.
+              </h2>
+            </div>
+            <p className="max-w-2xl text-[15px] leading-relaxed text-[#5B635E] lg:col-span-7">
+              Berbasis di Mansahang, Kecamatan Toili, AL SANDI FARM menerima pertanyaan dan pesanan dari berbagai wilayah di Sulawesi Tengah. Jangkauan, jenis produk, jadwal, serta biaya pengiriman dikonfirmasi terlebih dahulu sesuai kebutuhan pesanan.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.08} className="mt-9 rounded-2xl border border-[#1B3B2B]/10 bg-[#F3EFE7] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1B3B2B] text-[#FAF8F5]">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <h3 className="font-display text-lg font-semibold text-[#1B3B2B]">
+                Wilayah layanan dan koordinasi pengiriman
+              </h3>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
+              {serviceAreas.map((area) => (
+                <div key={area} className="flex items-center gap-2 border-b border-[#1B3B2B]/10 pb-3 text-sm text-[#35443B]">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C6A12]" />
+                  {area}
+                </div>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-col gap-4 border-t border-[#1B3B2B]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-2xl text-sm leading-relaxed text-[#5B635E]">
+                Pastikan ketersediaan produk dan layanan pengiriman ke alamat Anda. Untuk produk tertentu, pengiriman perlu disesuaikan dengan kondisi dan jumlah pesanan.
+              </p>
+              <Link
+                to="/area-pengiriman"
+                className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#1B3B2B] transition-colors hover:text-[#8C6A12]"
+              >
+                <span>Periksa area pengiriman</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <WaveDivider variant="creamToAlabaster" />
 
-      {/* 5. EDITORIAL JOURNAL — 2-COLUMN CALM GRID */}
+      {/* 6. EDITORIAL JOURNAL — 2-COLUMN CALM GRID */}
       <section className="bg-[#FAF8F5] py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
