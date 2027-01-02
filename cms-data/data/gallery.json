@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "image": "images/gallery/telur-2.webp",
+      "title": "telur 2",
+      "description": "",
+      "category": "Aktivitas Peternakan",
+      "albumId": "",
+      "altText": "",
+      "featured": false,
+      "status": "published",
+      "id": "gal_60a402f4ecc344cd",
+      "updatedAt": "2027-01-02T02:40:18.274Z",
+      "createdAt": "2027-01-02T02:40:18.274Z"
+    },
+    {
       "image": "images/gallery/554099692-25534289649495009-1388129559556912520-n.webp",
       "title": "Quality Kontrol Ayam KUB",
       "description": "",
