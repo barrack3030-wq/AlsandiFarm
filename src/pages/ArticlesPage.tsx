@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { ArticleCard } from '../components/ArticleCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { HeroBackdrop } from '../components/HeroBackdrop';
 import { WaveDivider } from '../components/WaveDivider';
 import { articles, getArticleCategories } from '../data/articles';
 import { cn, usePageSeo } from '../lib/utils';
@@ -29,8 +30,9 @@ export function ArticlesPage() {
 
   return (
     <>
-      <section className="bg-forest-cta text-[#FAF8F5]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="bg-forest-cta relative overflow-hidden text-[#FAF8F5]">
+        <HeroBackdrop />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <Breadcrumbs
             tone="dark"
             items={[{ label: 'Beranda', to: '/' }, { label: 'Artikel' }]}
@@ -43,7 +45,7 @@ export function ArticlesPage() {
             pemeliharaan ayam kampung, dan pengelolaan pakan.
           </p>
         </div>
-        <WaveDivider variant="heroToAlabaster" />
+        <WaveDivider variant="heroToAlabaster" className="relative z-10" />
       </section>
 
       <section className="bg-[#FAF8F5] py-16 sm:py-24">

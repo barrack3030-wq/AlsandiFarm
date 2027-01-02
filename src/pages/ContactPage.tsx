@@ -1,6 +1,7 @@
 import { pageSeo } from '../config/seo';
 import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { HeroBackdrop } from '../components/HeroBackdrop';
 import { ContactForm } from '../components/ContactForm';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { WaveDivider } from '../components/WaveDivider';
@@ -12,8 +13,9 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="bg-forest-cta text-[#FAF8F5]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="bg-forest-cta relative overflow-hidden text-[#FAF8F5]">
+        <HeroBackdrop />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <Breadcrumbs
             tone="dark"
             items={[{ label: 'Beranda', to: '/' }, { label: 'Kontak' }]}
@@ -26,7 +28,7 @@ export function ContactPage() {
             Ayam Kampung, DOC/Bibit Ayam KUB, dan Pakan Ternak di {siteConfig.location.full}.
           </p>
         </div>
-        <WaveDivider variant="heroToAlabaster" />
+        <WaveDivider variant="heroToAlabaster" className="relative z-10" />
       </section>
 
       <section className="bg-[#FAF8F5] py-14 sm:py-20">

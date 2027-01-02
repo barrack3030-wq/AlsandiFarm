@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpDown, Search, ShoppingBag, X } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { HeroBackdrop } from '../components/HeroBackdrop';
 import { useCart } from '../components/CartContext';
 import { FARM_EASE } from '../components/MotionPrimitives';
 import { ProductCard } from '../components/ProductCard';
@@ -49,8 +50,9 @@ export function ProductsPage() {
 
   return (
     <>
-      <section className="bg-forest-cta text-[#FAF8F5]">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-end lg:px-8 lg:py-20">
+      <section className="bg-forest-cta relative overflow-hidden text-[#FAF8F5]">
+        <HeroBackdrop />
+        <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-end lg:px-8 lg:py-20">
           <div>
             <Breadcrumbs
               tone="dark"
@@ -74,7 +76,7 @@ export function ProductsPage() {
             <span className="tabular-nums">Keranjang ({totalQuantity})</span>
           </button>
         </div>
-        <WaveDivider variant="heroToAlabaster" />
+        <WaveDivider variant="heroToAlabaster" className="relative z-10" />
       </section>
 
       <section className="bg-[#FAF8F5] py-12 sm:py-16">

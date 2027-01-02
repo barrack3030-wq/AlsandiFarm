@@ -1,6 +1,7 @@
 import { pageSeo } from '../config/seo';
 import { useMemo, useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { HeroBackdrop } from '../components/HeroBackdrop';
 import { GalleryGrid } from '../components/GalleryGrid';
 import { WaveDivider } from '../components/WaveDivider';
 import {
@@ -22,8 +23,9 @@ export function GalleryPage() {
 
   return (
     <>
-      <section className="bg-forest-cta text-[#FAF8F5]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="bg-forest-cta relative overflow-hidden text-[#FAF8F5]">
+        <HeroBackdrop />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <Breadcrumbs
             tone="dark"
             items={[{ label: 'Beranda', to: '/' }, { label: 'Galeri' }]}
@@ -36,7 +38,7 @@ export function GalleryPage() {
             berpindah antar dokumentasi.
           </p>
         </div>
-        <WaveDivider variant="heroToAlabaster" />
+        <WaveDivider variant="heroToAlabaster" className="relative z-10" />
       </section>
 
       <section className="bg-[#FAF8F5] py-12 sm:py-16">
