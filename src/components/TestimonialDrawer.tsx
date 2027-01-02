@@ -22,6 +22,21 @@ function RailLabel() {
   );
 }
 
+function Initials({ name }: { name: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-linear-to-br from-[#1B3B2B] to-[#2E6147] text-xl font-bold text-white shadow-md sm:h-20 sm:w-20 sm:text-2xl"
+    >
+      {name
+        .split(' ')
+        .slice(0, 2)
+        .map((word) => word[0])
+        .join('')}
+    </span>
+  );
+}
+
 export function TestimonialDrawer() {
   const { openWhatsApp } = useWhatsApp();
   const [open, setOpen] = useState(false);
@@ -79,6 +94,7 @@ export function TestimonialDrawer() {
               {current ? (
                 <>
                   <figure aria-live="polite">
+                    <Initials name={current.name} />
                     <blockquote className="text-sm leading-relaxed sm:text-[15px]">
                       &ldquo;{highlightBrand(current.quote)}&rdquo;
                     </blockquote>
