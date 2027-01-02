@@ -370,7 +370,18 @@ export function HomePage() {
       {/* 6. QUIET CORPORATE CTA */}
       <section className="bg-[#FAF8F5] pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal className="bg-forest-cta flex flex-col items-start justify-between gap-8 rounded-3xl px-8 py-14 text-[#FAF8F5] shadow-xl shadow-[#12281D]/15 sm:px-14 sm:py-16 lg:flex-row lg:items-center">
+          <Reveal className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-[#12281D] px-8 py-14 text-[#FAF8F5] shadow-xl shadow-[#12281D]/15 sm:px-14 sm:py-16 lg:flex-row lg:items-center">
+            {/* Foto kandang dengan lapisan hijau pudar, senada dengan hero */}
+            <img
+              src={`${import.meta.env.BASE_URL}images/cta-kandang.jpg`}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_55%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-gradient-to-r from-[#12281D]/90 via-[#12281D]/70 to-[#12281D]/40"
+            />
             <div className="max-w-xl">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#C59B27]">
                 {siteConfig.location.short}
@@ -394,7 +405,7 @@ export function HomePage() {
               </button>
               <Link
                 to="/produk"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#EAE5DA]/30 px-7 text-sm font-medium text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#EAE5DA]/60 bg-[#12281D]/40 px-7 text-sm font-medium text-[#FAF8F5] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] whitespace-nowrap"
               >
                 Buka Katalog
               </Link>
