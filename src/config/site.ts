@@ -62,7 +62,7 @@ export const siteConfig = {
    */
   social: {
     instagram: '',
-    facebook: '',
+    facebook: 'https://www.facebook.com/joko.purnomo.92102564',
     tiktok: '',
   },
 
