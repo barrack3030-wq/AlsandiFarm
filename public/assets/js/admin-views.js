@@ -220,6 +220,11 @@ ASF.views.produk = main => listView(main, {
 });
 
 /* ---------- Artikel ---------- */
+function publishButton(payload, done, cls) {
+  const b = h('button', { type: 'button', class: cls || 'btn primary', onclick: () => act(b, () => api('article.save', Object.assign(payload(), { status: 'published' })),
+    'Artikel diterbitkan. Tunggu beberapa menit sampai tampil di website.').then(ok => { if (ok) { done(); reload(); } }) }, 'Publish');
+  return b;
+}
 function cleanHtml(html) { // lapisan kedua; sanitasi utama ada di server
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const ok = ['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'H2', 'H3', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'DIV'];
@@ -263,13 +268,15 @@ function articleForm(a) {
   });
   const m = modal(a.id ? 'Edit artikel' : 'Tulis artikel', h('div', null, ai, field('Judul', f.title), field('Slug URL', f.slug), field('Kategori', f.category),
     field('Tag (pisahkan dengan koma)', tags), h('b', null, 'Isi artikel'), bar, editor, image.el, field('Alt text gambar', f.altText),
-    field('Tanggal publikasi', f.publishDate), field('Status', f.status), seo.el), [preview, saveButton('article.save', payload, () => m)]);
+    field('Tanggal publikasi', f.publishDate), field('Status', f.status), seo.el), [preview, saveButton('article.save', payload, () => m), publishButton(payload, () => m.close())]);
 }
 ASF.views.artikel = main => listView(main, {
   items: ASF.data.articles.items, categories: ASF.data.settings.categories.articles, statuses: ['draft', 'published'], name: 'artikel', onNew: () => articleForm(),
   extra: h('button', { class: 'btn', onclick: () => categoryManager('articles') }, 'Kategori'),
   columns: [['Gambar', a => thumb(a.image)], ['Judul', a => [a.title, h('div', { class: 'muted' }, a.category)]], ['Tanggal', a => a.publishDate], ['Status', a => pill(a.status)],
-    ['Aksi', a => h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => articleForm(a) }, 'Edit'), removeBtn('article.delete', a, 'artikel'))]]
+    ['Aksi', a => h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => articleForm(a) }, 'Edit'),
+      a.status === 'draft' ? publishButton(() => Object.fromEntries(['id', 'updatedAt', 'title', 'slug', 'category', 'tags', 'content', 'image', 'altText', 'publishDate', 'seo'].map(k => [k, a[k]])), () => {}, 'btn sm primary') : null,
+      removeBtn('article.delete', a, 'artikel'))]]
 });
 
 /* ---------- Galeri & pustaka gambar ---------- */
