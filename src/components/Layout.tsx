@@ -5,6 +5,7 @@ import { CartDrawer } from './CartDrawer';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { PageTransition } from './MotionPrimitives';
+import { TestimonialDrawer } from './TestimonialDrawer';
 import { FloatingWhatsAppButton } from './WhatsAppButton';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -24,6 +25,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <CartDrawer />
       <FloatingWhatsAppButton />
       <BackToTop />
+      <TestimonialDrawer />
     </div>
   );
 }
