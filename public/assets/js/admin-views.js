@@ -179,7 +179,7 @@ function seoFields(seo) {
   const el = h('details', null, h('summary', null, 'Pengaturan SEO'), h('datalist', { id: 'kw' }, keywords.map(k => h('option', { value: k }))),
     field('Meta title (maks. 70)', f.title), field('Meta description (maks. 170)', f.description), field('Focus keyword', f.keyword),
     field('Canonical URL', f.canonical), field('Open Graph title', f.ogTitle), field('Open Graph description', f.ogDescription), og.el, field('Robots', f.robots));
-  return { el, get: () => Object.assign(Object.fromEntries(Object.entries(f).map(([k, e]) => [k, e.value])), { ogImage: og.get() }) };
+  return { el, set: v => Object.entries(v).forEach(([k, x]) => { f[k].value = x; }), get: () => Object.assign(Object.fromEntries(Object.entries(f).map(([k, e]) => [k, e.value])), { ogImage: og.get() }) };
 }
 function saveButton(action, payload, m) {
   const b = h('button', { class: 'btn primary', onclick: () => act(b, () => api(action, payload()), 'Tersimpan').then(ok => { if (ok) { m().close(); reload(); } }) }, 'Simpan');
@@ -249,7 +249,19 @@ function articleForm(a) {
     tags: tags.value.split(',').map(s => s.trim()).filter(Boolean) }, Object.fromEntries(Object.entries(f).map(([k, e]) => [k, e.value])));
   const preview = h('button', { class: 'btn', onclick: () => modal('Pratinjau: ' + f.title.value, h('div', null,
     image.get() ? h('img', { src: src(image.get()), alt: f.altText.value, style: 'max-width:100%' }) : null, h('div', null, cleanHtml(editor.innerHTML)))) }, 'Pratinjau');
-  const m = modal(a.id ? 'Edit artikel' : 'Tulis artikel', h('div', null, field('Judul', f.title), field('Slug URL', f.slug), field('Kategori', f.category),
+  const ai = a.id ? null : aiBox(ASF.data.settings.categories.articles, r => {
+    const cut = (s, n) => { s = s || ''; return s.length <= n ? s : s.slice(0, n + 1).replace(/\s+\S*$/, '').slice(0, n); };
+    f.title.value = cut(r.JUDUL, 160);
+    f.slug.value = (r.SLUG || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const cat = ASF.data.settings.categories.articles.find(c => c.toLowerCase() === (r.KATEGORI || '').toLowerCase());
+    if (cat) f.category.value = cat; else toast('Kategori dari AI tidak ada di daftar. Pilih manual.', 'warn');
+    tags.value = r.TAG || '';
+    f.altText.value = r.ALT_GAMBAR || '';
+    editor.replaceChildren(...cleanHtml(r.html));
+    seo.set({ title: cut(r.META_TITLE || r.JUDUL, 70), description: cut(r.META_DESCRIPTION, 170), keyword: r.KATA_KUNCI || '' });
+    toast('Form terisi. Periksa isinya, tambahkan gambar, lalu Simpan.');
+  });
+  const m = modal(a.id ? 'Edit artikel' : 'Tulis artikel', h('div', null, ai, field('Judul', f.title), field('Slug URL', f.slug), field('Kategori', f.category),
     field('Tag (pisahkan dengan koma)', tags), h('b', null, 'Isi artikel'), bar, editor, image.el, field('Alt text gambar', f.altText),
     field('Tanggal publikasi', f.publishDate), field('Status', f.status), seo.el), [preview, saveButton('article.save', payload, () => m)]);
 }

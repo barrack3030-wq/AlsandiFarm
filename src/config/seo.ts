@@ -73,6 +73,6 @@ export const categorySeo = (category: Category) => ({
 });
 
 export const articleSeo = (article: Article) => ({
-  title: `${article.title} — AL SANDI FARM`,
+  title: article.seoTitle || `${article.title} — AL SANDI FARM`,
   description: article.excerpt,
 });

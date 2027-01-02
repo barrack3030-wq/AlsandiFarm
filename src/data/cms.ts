@@ -8,7 +8,7 @@ import galleryFile from '../../public/data/gallery.json';
 
 export interface CmsArticle {
   slug: string; title: string; category: string; content: string; image: string; altText: string;
-  publishDate: string; status: string; seo?: { description?: string };
+  publishDate: string; status: string; seo?: { title?: string; description?: string };
   excerpt?: string; readingTime?: string; imagePosition?: string;
 }
 export interface CmsProduct {

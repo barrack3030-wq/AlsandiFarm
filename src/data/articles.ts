@@ -9,6 +9,8 @@ export interface ArticleSection {
 export interface Article {
   slug: string;
   title: string;
+  /** Meta title dari CMS; kosong = judul + nama usaha. */
+  seoTitle?: string;
   category: string;
   publishedAt: string;
   readingTime: string;
@@ -30,6 +32,7 @@ const fromCms: Article[] = cmsArticles.map((a) => {
   return {
     slug: a.slug,
     title: a.title,
+    seoTitle: a.seo?.title,
     category: a.category,
     publishedAt: a.publishDate,
     readingTime: a.readingTime || `${Math.max(1, Math.round(text.split(' ').length / 200))} menit baca`,
